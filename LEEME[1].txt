@@ -1,0 +1,5 @@
+QUANTUM CORE CUP — SITIO WEB
+Abrir index.html en el navegador para ver la web local. Mantener assets y edicion.js junto al HTML.
+Publicación: subir los archivos de esta carpeta a un repositorio GitHub y activar Settings > Pages > Deploy from a branch (main, /root). No se ha publicado todavía.
+Actualizar edicion.js con los enlaces oficiales aprobados y fechas. Para futuras ediciones, archivar la edición anterior y actualizar el año y textos de estado en index.html y edicion.js. Los tres logos proporcionados están en assets.
+No hay servidor ni formulario propio; el sitio enlazará al formulario externo cuando esté disponible. No publicar bases provisionales como definitivas.
