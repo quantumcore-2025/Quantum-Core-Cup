@@ -2021,7 +2021,7 @@ if (typeof EDICION !== "undefined") {
         });
 
     document.getElementById("edition-label").textContent =
-        `${EDICION.numero.toUpperCase()};
+    EDICION.numero.toUpperCase();
 
     document.querySelectorAll("[data-doc]")
         .forEach(elemento => {
