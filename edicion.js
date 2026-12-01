@@ -1,26 +1,18 @@
 
-/* ==========================================
-   QUANTUM CORE CUP
-   CONFIGURACIÓN OFICIAL DE LA EDICIÓN
-========================================== */
-
 const EDICION = {
     nombre: "Quantum Core Cup",
     sigla: "QCC",
     anio: 2027,
     numero: "Primera edición",
 
-    // CONFIGURACIÓN DE INSCRIPCIONES
-
+    // INSCRIPCIONES
     inscripcionHabilitada: false,
-
     apertura: "2026-12-05T00:00:00-05:00",
     cierre: "2027-01-14T23:59:59-05:00",
 
     formulario: "https://docs.google.com/forms/d/e/1FAIpQLSfYka3xai2PgMP_jlpDImVLekRKvV-hT2petFAtLpbiR0ayfg/viewform",
 
     // DOCUMENTOS OFICIALES
-
     documentos: {
         bases: "bases-2027.pdf",
         basico: "temario-basico-2027.pdf",
@@ -28,8 +20,7 @@ const EDICION = {
         avanzado: "temario-avanzado-2027.pdf"
     },
 
-    // LOGOTIPOS INSTITUCIONALES
-
+    // LOGOTIPOS
     logotipos: {
         color: "qcc-color.png",
         monocromo: "qcc-monocromo.png",
@@ -37,7 +28,6 @@ const EDICION = {
     },
 
     // CANALES OFICIALES
-
     enlaces: {
         institucional: "https://quantumcore-2025.github.io/",
         olimpiada: "https://quantumcore-2025.github.io/Quantum-Core-Cup/",
@@ -47,36 +37,30 @@ const EDICION = {
     },
 
     // CRONOGRAMA
-
-    cronograma: [
+    fases: [
         {
-            fecha: "5 de diciembre de 2026",
-            titulo: "Apertura de inscripciones",
-            descripcion: "Inicio del periodo de inscripción."
+            nombre: "Primera fase",
+            fecha: "2027-01-16",
+            basico: "8:00 a. m.",
+            intermedio: "10:00 a. m.",
+            avanzado: "3:00 p. m."
         },
         {
-            fecha: "14 de enero de 2027",
-            titulo: "Cierre de inscripciones",
-            descripcion: "Último día de inscripción."
+            nombre: "Segunda fase",
+            fecha: "2027-02-06",
+            basico: "8:00 a. m.",
+            intermedio: "10:00 a. m.",
+            avanzado: "3:00 p. m."
         },
         {
-            fecha: "16 de enero de 2027",
-            titulo: "Primera fase",
-            descripcion: "Básico, Intermedio y Avanzado."
-        },
-        {
-            fecha: "6 de febrero de 2027",
-            titulo: "Segunda fase",
-            descripcion: "Básico, Intermedio y Avanzado."
-        },
-        {
-            fecha: "6 de marzo de 2027",
-            titulo: "Tercera fase",
-            descripcion: "Exclusivamente para Avanzado."
+            nombre: "Tercera fase",
+            fecha: "2027-03-06",
+            basico: "No aplica",
+            intermedio: "No aplica",
+            avanzado: "9:00 a. m."
         }
     ],
 
-    // RESULTADOS OFICIALES
-
+    // RESULTADOS
     resultados: []
 };
