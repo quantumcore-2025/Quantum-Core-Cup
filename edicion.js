@@ -1,15 +1,9 @@
-// Editar cuando se aprueben las fechas y se publiquen los documentos.
+/* Configuración de la edición. Cambiar habilitada a true solo tras aprobación y prueba del formulario. */
 const EDICION = {
   anio: 2027,
-  inscripcion: '',
-  fases: [
-    {fase:'Primera fase',fecha:'16 enero',categorias:'Básico · Intermedio · Avanzado'},
-    {fase:'Segunda fase',fecha:'6 febrero',categorias:'Básico · Intermedio · Avanzado'},
-    {fase:'Tercera fase',fecha:'6 marzo',categorias:'Avanzado'}
-  ],
-  recursos: [
-    {nombre:'Bases de participación',url:''},
-    {nombre:'Temario por categoría',url:''},
-    {nombre:'Resultados',url:''}
-  ]
+  apertura: '2026-12-05T00:00:00-05:00',
+  cierre: '2027-01-15T00:00:00-05:00',
+  habilitada: false,
+  inscripcion: 'https://docs.google.com/forms/d/e/1FAIpQLSfYka3xai2PgMP_jlpDImVLekRKvV-hT2petFAtLpbiR0ayfg/viewform?usp=header',
+  resultados: [] // {titulo: 'Primera fase — Básico', url: 'resultados-basico-fase1-2027.pdf'}
 };
