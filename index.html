@@ -1,33 +1,989 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082E58">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Quantum Core Cup 2027. Olimpiada de química gratuita, virtual y en español, organizada por Quantum Core.">
 
-    <meta name="description"
-          content="Quantum Core Cup 2027 (QCC). Olimpiada de química gratuita, virtual y en español para estudiantes de Iberoamérica, organizada por Quantum Core.">
+<title>Quantum Core Cup 2027 | Olimpiada de Química</title>
 
-    <meta name="theme-color" content="#082E58">
+<link rel="icon" type="image/png" href="qcc-color.png">
 
-    <title>Quantum Core Cup 2027 | Olimpiada de Química</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="icon" type="image/png" href="qcc-color.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
 
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
+/* =====================================
+   IDENTIDAD VISUAL
+===================================== */
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
-          rel="stylesheet">
+:root {
+    --navy: #082E58;
+    --navy-dark: #062442;
+    --green: #008D73;
+    --green-dark: #006B57;
+    --gold: #F2BA21;
+    --white: #FFFFFF;
+    --mint: #E6F3EF;
+    --light: #F5F8F7;
+    --text: #263B4D;
+    --muted: #596C7D;
+    --border: #DCE6E5;
+    --shadow: 0 8px 30px rgba(8,46,88,.07);
+}
 
-    <link rel="stylesheet" href="estilos.css">
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--white);
+    color: var(--text);
+    font-family: "Roboto", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3 {
+    font-family: "Montserrat", Arial, sans-serif;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: clamp(1.75rem, 3vw, 2.45rem);
+    letter-spacing: -.7px;
+    margin-bottom: 18px;
+}
+
+p {
+    margin-top: 0;
+}
+
+a {
+    color: var(--green-dark);
+    text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+button {
+    font: inherit;
+}
+
+.wrap {
+    width: min(1140px, 91%);
+    margin: 0 auto;
+}
+
+.section {
+    padding: 65px 0;
+}
+
+.soft {
+    background: var(--light);
+}
+
+.kicker {
+    font-family: "Montserrat", sans-serif;
+    font-size: .73rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+}
+
+.lead {
+    max-width: 780px;
+    color: var(--muted);
+}
+
+.goldline {
+    width: 68px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 4px;
+    margin: 20px 0;
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+    background: white;
+    padding: 12px;
+    z-index: 1000;
+}
+
+.skip:focus {
+    left: 10px;
+    top: 10px;
+}
+
+/* =====================================
+   ENCABEZADO Y NAVEGACIÓN
+===================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 78px;
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--navy);
+    flex-shrink: 0;
+}
+
+.brand img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.brand strong {
+    display: block;
+    font-family: "Montserrat", sans-serif;
+    font-size: .83rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.brand small {
+    display: block;
+    color: var(--green-dark);
+    font-size: .75rem;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    font-size: .86rem;
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+}
+
+nav a:not(.btn):hover {
+    color: var(--green);
+}
+
+.menu-button {
+    display: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--navy);
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 21px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: .9rem;
+    font-weight: 700;
+    line-height: 1.5;
+    transition: background .2s, transform .2s;
+}
+
+.btn-primary {
+    background: var(--green-dark);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--navy);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--navy);
+    border-color: var(--navy);
+}
+
+.btn-outline:hover {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-disabled {
+    background: #E3EAE8;
+    color: #52665F;
+    cursor: default;
+    pointer-events: none;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.text-link {
+    font-weight: 700;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+/* =====================================
+   PORTADA
+===================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        115deg,
+        #FFFFFF 15%,
+        #E6F3EF 100%
+    );
+    padding: 65px 0;
+    border-bottom: 4px solid var(--gold);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 30px solid var(--gold);
+    border-radius: 50%;
+    top: -290px;
+    right: -220px;
+    opacity: .2;
+    pointer-events: none;
+}
+
+.hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.edition-label {
+    display: inline-block;
+    background: var(--green-dark);
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    padding: 7px 16px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -1.7px;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.hero-year {
+    display: block;
+    color: var(--green);
+    font-size: 1.15em;
+    margin-top: 5px;
+}
+
+.subtitle {
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 16px 0;
+}
+
+.hero-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-logo img {
+    width: min(100%, 350px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.hero-credit {
+    font-size: .85rem;
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+/* =====================================
+   CARACTERÍSTICAS
+===================================== */
+
+.facts {
+    background: var(--navy);
+    color: white;
+}
+
+.fact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 25px 0;
+}
+
+.fact {
+    text-align: center;
+    padding: 5px 12px;
+    border-right: 1px solid rgba(255,255,255,.2);
+}
+
+.fact:last-child {
+    border-right: none;
+}
+
+.fact strong {
+    display: block;
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: white;
+}
+
+.fact span {
+    display: block;
+    color: #D5E4F0;
+    font-size: .8rem;
+    margin-top: 4px;
+}
+
+/* =====================================
+   SOBRE LA OLIMPIADA
+===================================== */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-box {
+    background: var(--mint);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    padding: 28px;
+}
+
+.about-box h3 {
+    font-size: 1.2rem;
+}
+
+.about-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* =====================================
+   CATEGORÍAS
+===================================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+    margin: 28px 0;
+}
+
+.category {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--green);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.category:nth-child(2) {
+    border-top-color: var(--navy);
+}
+
+.category:nth-child(3) {
+    border-top-color: var(--gold);
+}
+
+.category-number {
+    color: var(--green-dark);
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+
+.category h3 {
+    font-size: 1.5rem;
+    margin: 10px 0 15px;
+}
+
+.category p {
+    font-size: .94rem;
+}
+
+.category ul {
+    padding-left: 19px;
+    font-size: .88rem;
+    margin: 0 0 22px;
+}
+
+.category li {
+    margin: 6px 0;
+}
+
+.category .text-link {
+    margin-top: auto;
+}
+
+.note {
+    font-size: .85rem;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+/* =====================================
+   DOCUMENTOS OFICIALES
+===================================== */
+
+.document-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.document {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    transition: border-color .2s;
+}
+
+.document:hover {
+    border-color: var(--green);
+}
+
+.document-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.document-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 58px;
+    background: var(--mint);
+    border-radius: 7px;
+    color: var(--green-dark);
+    font-size: .76rem;
+    font-weight: 800;
+}
+
+.document h3 {
+    font-size: 1rem;
+    margin: 0 0 5px;
+}
+
+.document p {
+    color: var(--muted);
+    font-size: .84rem;
+    margin: 0;
+}
+
+.document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.document-actions .btn {
+    padding: 8px 16px;
+    font-size: .82rem;
+}
+
+/* =====================================
+   CRONOGRAMA
+===================================== */
+
+.registration-dates {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+.date-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.date-card:last-child {
+    border-left-color: var(--gold);
+}
+
+.date-card span {
+    display: block;
+    color: var(--muted);
+    font-size: .84rem;
+    margin-bottom: 6px;
+}
+
+.date-card strong {
+    font-family: "Montserrat", sans-serif;
+    color: var(--navy);
+    font-size: 1.1rem;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: white;
+    font-size: .9rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 16px;
+}
+
+thead th {
+    background: var(--navy);
+    color: white;
+}
+
+tbody th {
+    color: var(--navy);
+}
+
+tbody td,
+tbody th {
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr:nth-child(even) {
+    background: var(--mint);
+}
+
+/* =====================================
+   INSCRIPCIÓN
+===================================== */
+
+.signup {
+    background: var(--navy);
+    color: white;
+}
+
+.signup .kicker {
+    color: var(--gold);
+}
+
+.signup h2 {
+    color: white;
+}
+
+.signup-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.signup .light-link {
+    color: #B8F1DE;
+    text-decoration: underline;
+}
+
+.signup-box {
+    background: white;
+    border-radius: 13px;
+    padding: 28px;
+    color: var(--navy);
+    box-shadow: 0 8px 25px rgba(0,0,0,.1);
+}
+
+.signup-box h3 {
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.signup-box p {
+    color: var(--muted);
+}
+
+.signup-box .btn {
+    width: 100%;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 5px;
+    color: var(--green-dark);
+    background: var(--mint);
+    font-weight: 700;
+    font-size: .76rem;
+    margin-bottom: 16px;
+}
+
+/* =====================================
+   RESULTADOS
+===================================== */
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.result-card {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 23px;
+}
+
+.result-card h3 {
+    font-size: 1.05rem;
+    margin: 8px 0 14px;
+}
+
+.result-card p {
+    color: var(--muted);
+    font-size: .87rem;
+    margin-bottom: 0;
+}
+
+.result-card a {
+    display: block;
+    margin-top: 10px;
+    font-weight: 700;
+    font-size: .88rem;
+}
+
+/* =====================================
+   PREGUNTAS FRECUENTES
+===================================== */
+
+.faq {
+    margin-top: 25px;
+    display: grid;
+    gap: 10px;
+}
+
+details {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    padding: 17px 20px;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: .95rem;
+}
+
+details p {
+    margin: 13px 0 0;
+    color: var(--muted);
+    font-size: .93rem;
+}
+
+/* =====================================
+   PIE DE PÁGINA
+===================================== */
+
+footer {
+    background: var(--navy-dark);
+    color: #D5E4F0;
+    padding: 40px 0 18px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.1fr;
+    gap: 35px;
+}
+
+footer h3 {
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+footer a {
+    display: block;
+    color: #D5E4F0;
+    font-size: .86rem;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+footer a:hover {
+    color: var(--gold);
+}
+
+.organizer {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.organizer img {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    max-width: 100px;
+    object-fit: contain;
+}
+
+.organizer small {
+    color: var(--gold);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.organizer h3 {
+    margin: 7px 0;
+}
+
+.organizer p {
+    font-size: .83rem;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.15);
+    margin-top: 30px;
+    padding-top: 18px;
+    font-size: .76rem;
+}
+
+/* =====================================
+   ADAPTACIÓN A TABLETS Y CELULARES
+===================================== */
+
+@media (max-width: 1050px) {
+
+    .menu-button {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 22px 5%;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+
+    nav.open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .hero-grid,
+    .about-grid,
+    .cards,
+    .document-grid,
+    .signup-grid,
+    .result-grid,
+    .registration-dates,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 35px 0;
+        text-align: center;
+    }
+
+    .hero-grid {
+        gap: 22px;
+    }
+
+    .hero-logo {
+        grid-row: 1;
+    }
+
+    .hero-logo img {
+        width: 205px;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+        letter-spacing: -1px;
+    }
+
+    .goldline {
+        margin: 20px auto;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .fact-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 22px 0;
+    }
+
+    .fact:nth-child(2) {
+        border-right: none;
+    }
+
+    .fact strong {
+        font-size: 1rem;
+    }
+
+    .section {
+        padding: 42px 0;
+    }
+
+    .brand img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .brand strong {
+        font-size: .72rem;
+    }
+
+    .brand small {
+        font-size: .66rem;
+    }
+
+    .navbar {
+        min-height: 70px;
+        gap: 8px;
+    }
+
+    .organizer img {
+        width: 80px;
+        height: 80px;
+        min-width: 80px;
+        max-width: 80px;
+    }
+
+    .signup-box,
+    .category,
+    .document {
+        padding: 20px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+}
+
+</style>
 
 </head>
 
@@ -35,9 +991,7 @@
 
 <a class="skip" href="#inicio">Saltar al contenido</a>
 
-<!-- ======================================
-     NAVEGACIÓN
-======================================= -->
+<!-- NAVEGACIÓN -->
 
 <header>
 
@@ -47,10 +1001,11 @@
 
             <img src="qcc-color.png"
                  alt="Logotipo de QCC"
-                 data-logo="color">
+                 width="58"
+                 height="58">
 
             <div>
-                QUANTUM CORE CUP
+                <strong>QUANTUM CORE CUP</strong>
                 <small>Olimpiada de Química</small>
             </div>
 
@@ -58,28 +1013,21 @@
 
         <button id="menu"
                 class="menu-button"
-                aria-label="Abrir menú"
-                aria-expanded="false"
-                aria-controls="nav">
-
-            ☰
-
+                aria-controls="nav"
+                aria-expanded="false">
+            Menú
         </button>
 
         <nav id="nav">
 
-            <a href="#inicio">Inicio</a>
             <a href="#competencia">La olimpiada</a>
             <a href="#categorias">Categorías</a>
             <a href="#documentos">Documentos</a>
             <a href="#cronograma">Cronograma</a>
             <a href="#resultados">Resultados</a>
 
-            <a class="btn btn-primary"
-               href="#inscripcion">
-
+            <a class="btn btn-primary" href="#inscripcion">
                 Inscripción
-
             </a>
 
         </nav>
@@ -90,9 +1038,7 @@
 
 <main id="inicio">
 
-<!-- ======================================
-     PORTADA PRINCIPAL
-======================================= -->
+<!-- PORTADA PRINCIPAL -->
 
 <section class="hero">
 
@@ -100,63 +1046,58 @@
 
         <div>
 
-            <span class="edition-label"
-                  id="edition-label">
-
-                PRIMERA EDICIÓN
-
+            <span class="edition-label" id="edition-label">
+                PRIMERA EDICIÓN · IBEROAMÉRICA
             </span>
 
             <h1>
-
                 Quantum Core Cup
-                <span data-year>2027</span>
-
+                <span class="hero-year" data-year>2027</span>
             </h1>
 
-            <p class="subtitle">
-                Olimpiada de Química
-            </p>
+            <p class="subtitle">Olimpiada de Química</p>
 
             <div class="goldline"></div>
 
             <p class="lead">
-
-                Una competencia académica que busca
-                fortalecer el conocimiento científico,
-                el razonamiento químico y la participación
-                de estudiantes del Perú e Iberoamérica.
-
+                Explora la química, fortalece tus conocimientos
+                y desarrolla tus habilidades de razonamiento
+                y resolución de problemas.
             </p>
 
             <div class="buttons">
 
                 <a class="btn btn-primary"
-                   href="#inscripcion">
-
-                    Inscripción <span data-year>2027</span>
-
+                   href="#inscripcion"
+                   id="hero-registration">
+                    Inscripciones · 5 de diciembre
                 </a>
 
                 <a class="btn btn-outline"
-                   href="bases-2027.pdf"
-                   data-doc="bases"
-                   target="_blank"
-                   rel="noopener">
-
-                    Bases oficiales
-
+                   href="#documentos">
+                    Bases y temarios
                 </a>
 
             </div>
+
+            <p class="hero-credit">
+                Organizada por
+                <a class="text-link"
+                   href="https://quantumcore-2025.github.io/"
+                   target="_blank"
+                   rel="noopener">
+                    Quantum Core
+                </a>
+            </p>
 
         </div>
 
         <div class="hero-logo">
 
             <img src="qcc-color.png"
-                 data-logo="color"
-                 alt="Logotipo oficial de Quantum Core Cup">
+                 alt="Logotipo oficial de Quantum Core Cup"
+                 width="350"
+                 height="350">
 
         </div>
 
@@ -164,12 +1105,9 @@
 
 </section>
 
-<!-- ======================================
-     CARACTERÍSTICAS
-======================================= -->
+<!-- CARACTERÍSTICAS -->
 
-<section class="facts"
-         aria-label="Características de la competencia">
+<section class="facts" aria-label="Características de QCC">
 
     <div class="wrap fact-grid">
 
@@ -180,7 +1118,7 @@
 
         <div class="fact">
             <strong>Virtual</strong>
-            <span>Modalidad mediante Zoom</span>
+            <span>Mediante Zoom</span>
         </div>
 
         <div class="fact">
@@ -190,16 +1128,14 @@
 
         <div class="fact">
             <strong>3 categorías</strong>
-            <span>Niveles de participación</span>
+            <span>Niveles académicos</span>
         </div>
 
     </div>
 
 </section>
 
-<!-- ======================================
-     SOBRE LA OLIMPIADA
-======================================= -->
+<!-- SOBRE LA OLIMPIADA -->
 
 <section class="section" id="competencia">
 
@@ -207,53 +1143,33 @@
 
         <div>
 
-            <p class="kicker">
-                Nuestra competencia
-            </p>
+            <p class="kicker">La competencia</p>
 
             <h2>Química más allá del aula</h2>
 
             <div class="goldline"></div>
 
             <p>
-
                 Quantum Core Cup (QCC) es una olimpiada
                 de química organizada por Quantum Core,
-                una iniciativa de difusión educativa
-                y científica fundada en 2025.
-
+                una iniciativa de difusión educativa y
+                científica fundada en 2025.
             </p>
 
             <p>
-
-                Su objetivo es difundir conocimientos
-                de química e incentivar la participación
-                en olimpiadas de esta disciplina,
-                contribuyendo al fortalecimiento de la
-                educación científica en el Perú
+                Busca difundir conocimientos de química,
+                incentivar la participación en olimpiadas
+                científicas y contribuir al fortalecimiento
+                de la educación científica en el Perú
                 e Iberoamérica.
-
             </p>
 
             <p>
-
-                La competencia brinda a los estudiantes
-                una primera aproximación a las olimpiadas
-                de química o una oportunidad para afianzar
-                sus conocimientos y adquirir mayor
-                experiencia en estos eventos.
-
+                La competencia está dirigida tanto a estudiantes
+                que se inician en las olimpiadas de química
+                como a quienes desean afianzar sus conocimientos
+                y adquirir mayor experiencia.
             </p>
-
-            <a class="text-link"
-               data-link="institucional"
-               href="https://quantumcore-2025.github.io/"
-               target="_blank"
-               rel="noopener">
-
-                Conoce Quantum Core →
-
-            </a>
 
         </div>
 
@@ -262,20 +1178,22 @@
             <h3>Nuestro propósito</h3>
 
             <p>
-
-                Promover el acceso al conocimiento
-                químico y a oportunidades de formación
-                científica en español.
-
+                Ampliar el acceso al conocimiento químico
+                y a oportunidades de formación científica
+                en español.
             </p>
 
             <p>
-
-                Fomentar la curiosidad, el razonamiento
-                y la resolución de problemas mediante
-                una competencia académica accesible.
-
+                Promover la curiosidad científica, el
+                razonamiento y la resolución de problemas.
             </p>
+
+            <a class="text-link"
+               href="https://quantumcore-2025.github.io/"
+               target="_blank"
+               rel="noopener">
+                Conoce Quantum Core →
+            </a>
 
         </aside>
 
@@ -283,9 +1201,7 @@
 
 </section>
 
-<!-- ======================================
-     CATEGORÍAS
-======================================= -->
+<!-- CATEGORÍAS -->
 
 <section class="section soft" id="categorias">
 
@@ -293,44 +1209,31 @@
 
         <p class="kicker">Participación</p>
 
-        <h2>Categorías de la competencia</h2>
+        <h2>Categorías de la olimpiada</h2>
 
         <p class="lead">
-
-            Cada categoría responde a un nivel diferente
-            de preparación académica. Consulta los
-            requisitos de elegibilidad establecidos
-            en las bases oficiales.
-
+            Elige la categoría que corresponda a tu
+            preparación académica y a los requisitos
+            de elegibilidad.
         </p>
 
         <div class="cards">
 
-            <!-- BÁSICO -->
+            <article class="category">
 
-            <article class="card category">
-
-                <span class="category-number">
-                    CATEGORÍA 01
-                </span>
+                <span class="category-number">01</span>
 
                 <h3>Básico</h3>
 
                 <p>
-
-                    Orientado a estudiantes que deseen
-                    introducirse en las olimpiadas de
-                    química o fortalecer sus conocimientos
-                    fundamentales.
-
+                    Fundamentos de química y primera
+                    aproximación a las olimpiadas.
                 </p>
 
                 <ul>
-
                     <li>Dos fases de evaluación.</li>
                     <li>Química general.</li>
                     <li>10 temas académicos.</li>
-
                 </ul>
 
                 <a class="text-link"
@@ -338,38 +1241,26 @@
                    data-doc="basico"
                    target="_blank"
                    rel="noopener">
-
-                    Temario Básico →
-
+                    Consultar temario →
                 </a>
 
             </article>
 
-            <!-- INTERMEDIO -->
+            <article class="category">
 
-            <article class="card category">
-
-                <span class="category-number">
-                    CATEGORÍA 02
-                </span>
+                <span class="category-number">02</span>
 
                 <h3>Intermedio</h3>
 
                 <p>
-
-                    Orientado a estudiantes que deseen
-                    enfrentar problemas de mayor
-                    complejidad y profundizar en
-                    diferentes áreas de la química.
-
+                    Contenidos de mayor profundidad
+                    y problemas de exigencia académica.
                 </p>
 
                 <ul>
-
                     <li>Dos fases de evaluación.</li>
-                    <li>Cuatro áreas académicas.</li>
+                    <li>Cuatro áreas de química.</li>
                     <li>47 temas académicos.</li>
-
                 </ul>
 
                 <a class="text-link"
@@ -377,38 +1268,26 @@
                    data-doc="intermedio"
                    target="_blank"
                    rel="noopener">
-
-                    Temario Intermedio →
-
+                    Consultar temario →
                 </a>
 
             </article>
 
-            <!-- AVANZADO -->
+            <article class="category">
 
-            <article class="card category">
-
-                <span class="category-number">
-                    CATEGORÍA 03
-                </span>
+                <span class="category-number">03</span>
 
                 <h3>Avanzado</h3>
 
                 <p>
-
-                    Orientado a estudiantes con una
-                    preparación avanzada que busquen
-                    enfrentar evaluaciones de elevada
-                    exigencia académica.
-
+                    Problemas de alta complejidad
+                    y conocimientos avanzados de química.
                 </p>
 
                 <ul>
-
                     <li>Tres fases de evaluación.</li>
                     <li>Doce áreas temáticas.</li>
-                    <li>Contenidos de dificultad progresiva.</li>
-
+                    <li>Distintos niveles de dificultad.</li>
                 </ul>
 
                 <a class="text-link"
@@ -416,136 +1295,258 @@
                    data-doc="avanzado"
                    target="_blank"
                    rel="noopener">
-
-                    Temario Avanzado →
-
+                    Consultar temario →
                 </a>
 
             </article>
 
         </div>
 
+        <div class="faq">
+
+            <details>
+
+                <summary>
+                    Requisitos para estudiantes peruanos
+                </summary>
+
+                <p>
+                    Los grados escolares corresponden
+                    al año académico 2026.
+                </p>
+
+                <p>
+                    <strong>Básico:</strong>
+                    desde sexto grado de primaria hasta
+                    tercer año de secundaria.
+                </p>
+
+                <p>
+                    <strong>Intermedio:</strong>
+                    estudiantes de cuarto y quinto año
+                    de secundaria que no hayan clasificado
+                    a la segunda fase del Nivel Intermedio
+                    de la OPQ en ninguna edición.
+                    También podrán participar voluntariamente
+                    estudiantes de tercer año que hayan
+                    clasificado a la segunda fase del
+                    Nivel Básico de la OPQ.
+                </p>
+
+                <p>
+                    <strong>Avanzado:</strong>
+                    estudiantes de cuarto y quinto año
+                    de secundaria que hayan clasificado,
+                    al menos una vez, a la segunda fase
+                    del Nivel Intermedio de la OPQ.
+                </p>
+
+            </details>
+
+            <details>
+
+                <summary>
+                    Requisitos para estudiantes no peruanos
+                </summary>
+
+                <p>
+                    Las edades se determinan al
+                    1 de enero de 2027.
+                </p>
+
+                <p>
+                    <strong>Básico:</strong>
+                    de 11 a 14 años, sin participación
+                    previa en olimpiadas internacionales
+                    de química.
+                </p>
+
+                <p>
+                    <strong>Intermedio:</strong>
+                    de 14 a 17 años, sin participación
+                    previa en olimpiadas internacionales
+                    de química.
+                </p>
+
+                <p>
+                    <strong>Avanzado:</strong>
+                    de 16 a 19 años. Se admite la
+                    participación de estudiantes
+                    universitarios dentro de ese rango.
+                </p>
+
+            </details>
+
+        </div>
+
         <p class="note">
-
-            Los requisitos de edad, formación escolar
-            y experiencia olímpica se encuentran
-            detallados en las
-
-            <a href="bases-2027.pdf"
+            Consulta las
+            <a class="text-link"
+               href="bases-2027.pdf"
                data-doc="bases"
                target="_blank"
                rel="noopener">
-
-                bases de participación.
-
+                bases oficiales
             </a>
-
+            para conocer las condiciones completas.
         </p>
 
     </div>
 
 </section>
 
-<!-- ======================================
-     DOCUMENTOS OFICIALES
-======================================= -->
+<!-- DOCUMENTOS OFICIALES -->
 
 <section class="section" id="documentos">
 
     <div class="wrap">
 
-        <p class="kicker">Documentación oficial</p>
+        <p class="kicker">Documentación</p>
 
-        <h2>Bases y temarios</h2>
+        <h2>Bases y temarios oficiales</h2>
 
         <p class="lead">
-
-            Consulta los documentos oficiales de
-            Quantum Core Cup <span data-year>2027</span>.
-
+            Consulta o descarga los documentos oficiales
+            de Quantum Core Cup 2027 en formato PDF.
         </p>
 
         <div class="document-grid">
 
-            <a class="document"
-               href="bases-2027.pdf"
-               data-doc="bases"
-               target="_blank"
-               rel="noopener">
+            <article class="document">
 
-                <span class="document-icon">PDF</span>
+                <div class="document-top">
 
-                <div>
+                    <span class="document-icon">PDF</span>
 
-                    <h3>Bases de participación</h3>
-
-                    <p>
-                        Reglamento y condiciones de
-                        participación.
-                    </p>
+                    <div>
+                        <h3>Bases de participación</h3>
+                        <p>Reglamento oficial · 5 páginas</p>
+                    </div>
 
                 </div>
 
-                <span class="document-action">↗</span>
+                <div class="document-actions">
 
-            </a>
+                    <a class="btn btn-outline"
+                       href="bases-2027.pdf"
+                       data-doc="bases"
+                       target="_blank"
+                       rel="noopener">
+                        Consultar
+                    </a>
 
-            <a class="document"
-               href="temario-basico-2027.pdf"
-               data-doc="basico"
-               target="_blank"
-               rel="noopener">
-
-                <span class="document-icon">PDF</span>
-
-                <div>
-
-                    <h3>Temario Básico</h3>
-                    <p>Fundamentos de química general.</p>
-
-                </div>
-
-                <span class="document-action">↗</span>
-
-            </a>
-
-            <a class="document"
-               href="temario-intermedio-2027.pdf"
-               data-doc="intermedio"
-               target="_blank"
-               rel="noopener">
-
-                <span class="document-icon">PDF</span>
-
-                <div>
-
-                    <h3>Temario Intermedio</h3>
-                    <p>Contenidos de las cuatro áreas.</p>
+                    <a class="btn btn-primary"
+                       href="bases-2027.pdf"
+                       data-doc="bases"
+                       download>
+                        Descargar ↓
+                    </a>
 
                 </div>
 
-                <span class="document-action">↗</span>
+            </article>
 
-            </a>
+            <article class="document">
 
-            <a class="document"
-               href="temario-avanzado-2027.pdf"
-               data-doc="avanzado"
-               target="_blank"
-               rel="noopener">
+                <div class="document-top">
 
-                <span class="document-icon">PDF</span>
+                    <span class="document-icon">PDF</span>
 
-                <div>
-
-                    <h3>Temario Avanzado</h3>
-                    <p>Contenidos y niveles de dificultad.</p>
+                    <div>
+                        <h3>Temario Básico</h3>
+                        <p>Química general · 1 página</p>
+                    </div>
 
                 </div>
 
-                <span class="document-action">↗</span>
+                <div class="document-actions">
 
-            </a>
+                    <a class="btn btn-outline"
+                       href="temario-basico-2027.pdf"
+                       data-doc="basico"
+                       target="_blank"
+                       rel="noopener">
+                        Consultar
+                    </a>
+
+                    <a class="btn btn-primary"
+                       href="temario-basico-2027.pdf"
+                       data-doc="basico"
+                       download>
+                        Descargar ↓
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="document">
+
+                <div class="document-top">
+
+                    <span class="document-icon">PDF</span>
+
+                    <div>
+                        <h3>Temario Intermedio</h3>
+                        <p>Cuatro áreas académicas · 3 páginas</p>
+                    </div>
+
+                </div>
+
+                <div class="document-actions">
+
+                    <a class="btn btn-outline"
+                       href="temario-intermedio-2027.pdf"
+                       data-doc="intermedio"
+                       target="_blank"
+                       rel="noopener">
+                        Consultar
+                    </a>
+
+                    <a class="btn btn-primary"
+                       href="temario-intermedio-2027.pdf"
+                       data-doc="intermedio"
+                       download>
+                        Descargar ↓
+                    </a>
+
+                </div>
+
+            </article>
+
+            <article class="document">
+
+                <div class="document-top">
+
+                    <span class="document-icon">PDF</span>
+
+                    <div>
+                        <h3>Temario Avanzado</h3>
+                        <p>Contenidos y niveles · 8 páginas</p>
+                    </div>
+
+                </div>
+
+                <div class="document-actions">
+
+                    <a class="btn btn-outline"
+                       href="temario-avanzado-2027.pdf"
+                       data-doc="avanzado"
+                       target="_blank"
+                       rel="noopener">
+                        Consultar
+                    </a>
+
+                    <a class="btn btn-primary"
+                       href="temario-avanzado-2027.pdf"
+                       data-doc="avanzado"
+                       download>
+                        Descargar ↓
+                    </a>
+
+                </div>
+
+            </article>
 
         </div>
 
@@ -553,9 +1554,7 @@
 
 </section>
 
-<!-- ======================================
-     CRONOGRAMA
-======================================= -->
+<!-- CRONOGRAMA -->
 
 <section class="section soft" id="cronograma">
 
@@ -565,34 +1564,20 @@
 
         <h2>Cronograma <span data-year>2027</span></h2>
 
-        <div class="timeline" id="timeline">
+        <div class="registration-dates">
 
-            <div class="event">
-                <time>5 de diciembre de 2026</time>
-                <h3>Apertura de inscripciones</h3>
+            <div class="date-card">
+                <span>Apertura de inscripciones</span>
+                <strong id="opening-date">
+                    5 de diciembre de 2026
+                </strong>
             </div>
 
-            <div class="event">
-                <time>14 de enero de 2027</time>
-                <h3>Cierre de inscripciones</h3>
-            </div>
-
-            <div class="event">
-                <time>16 de enero de 2027</time>
-                <h3>Primera fase</h3>
-                <p>Básico, Intermedio y Avanzado.</p>
-            </div>
-
-            <div class="event">
-                <time>6 de febrero de 2027</time>
-                <h3>Segunda fase</h3>
-                <p>Básico, Intermedio y Avanzado.</p>
-            </div>
-
-            <div class="event">
-                <time>6 de marzo de 2027</time>
-                <h3>Tercera fase</h3>
-                <p>Exclusivamente para Avanzado.</p>
+            <div class="date-card">
+                <span>Cierre de inscripciones</span>
+                <strong id="closing-date">
+                    14 de enero de 2027
+                </strong>
             </div>
 
         </div>
@@ -600,10 +1585,8 @@
         <h3>Horarios de evaluación</h3>
 
         <p class="lead">
-
-            Todos los horarios corresponden a la hora
-            oficial del Perú (UTC−5).
-
+            Todos los horarios corresponden a la
+            hora del Perú (UTC−5).
         </p>
 
         <div class="table-wrap">
@@ -613,34 +1596,38 @@
                 <thead>
 
                     <tr>
-                        <th scope="col">Categoría</th>
-                        <th scope="col">Primera fase</th>
-                        <th scope="col">Segunda fase</th>
-                        <th scope="col">Tercera fase</th>
+                        <th scope="col">Fase</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Básico</th>
+                        <th scope="col">Intermedio</th>
+                        <th scope="col">Avanzado</th>
                     </tr>
 
                 </thead>
 
-                <tbody>
+                <tbody id="schedule">
 
                     <tr>
-                        <td><strong>Básico</strong></td>
+                        <th scope="row">Primera fase</th>
+                        <td>16 ene. 2027</td>
                         <td>8:00 a. m.</td>
-                        <td>8:00 a. m.</td>
-                        <td>No aplica</td>
+                        <td>10:00 a. m.</td>
+                        <td>3:00 p. m.</td>
                     </tr>
 
                     <tr>
-                        <td><strong>Intermedio</strong></td>
+                        <th scope="row">Segunda fase</th>
+                        <td>6 feb. 2027</td>
+                        <td>8:00 a. m.</td>
                         <td>10:00 a. m.</td>
-                        <td>10:00 a. m.</td>
-                        <td>No aplica</td>
+                        <td>3:00 p. m.</td>
                     </tr>
 
                     <tr>
-                        <td><strong>Avanzado</strong></td>
-                        <td>3:00 p. m.</td>
-                        <td>3:00 p. m.</td>
+                        <th scope="row">Tercera fase</th>
+                        <td>6 mar. 2027</td>
+                        <td>No aplica</td>
+                        <td>No aplica</td>
                         <td>9:00 a. m.</td>
                     </tr>
 
@@ -654,9 +1641,7 @@
 
 </section>
 
-<!-- ======================================
-     INSCRIPCIÓN
-======================================= -->
+<!-- INSCRIPCIÓN -->
 
 <section class="section signup" id="inscripcion">
 
@@ -664,34 +1649,30 @@
 
         <div>
 
-            <p class="kicker">
-                Inscripción oficial
-            </p>
+            <p class="kicker">Inscripción oficial</p>
 
             <h2>Participa en QCC <span data-year>2027</span></h2>
 
             <p>
-
-                La participación en Quantum Core Cup
-                es completamente gratuita.
-
+                La participación es completamente gratuita.
+                Antes de inscribirte, revisa las bases,
+                verifica los requisitos de elegibilidad
+                y elige tu categoría.
             </p>
 
             <p>
-
-                Antes de inscribirte, revisa las bases
-                de participación y el temario
-                correspondiente a tu categoría.
-
+                Las instrucciones oficiales serán enviadas
+                al correo electrónico registrado durante
+                la inscripción.
             </p>
 
-            <p>
-
-                Las instrucciones oficiales serán
-                enviadas al correo electrónico
-                registrado durante la inscripción.
-
-            </p>
+            <a class="light-link"
+               href="bases-2027.pdf"
+               data-doc="bases"
+               target="_blank"
+               rel="noopener">
+                Leer las bases de participación
+            </a>
 
         </div>
 
@@ -700,13 +1681,11 @@
             <span class="status"
                   id="reg-status"
                   role="status">
-
-                Inscripciones próximamente
-
+                PRÓXIMAMENTE
             </span>
 
             <h3 id="reg-title">
-                Inscripción 2027
+                Apertura de inscripciones
             </h3>
 
             <p id="reg-period">
@@ -718,9 +1697,7 @@
                id="reg-button"
                aria-disabled="true"
                tabindex="-1">
-
                 Formulario próximamente
-
             </a>
 
         </div>
@@ -729,9 +1706,7 @@
 
 </section>
 
-<!-- ======================================
-     RESULTADOS
-======================================= -->
+<!-- RESULTADOS -->
 
 <section class="section" id="resultados">
 
@@ -741,30 +1716,60 @@
 
         <h2>Resultados</h2>
 
-        <p>
-
+        <p class="lead">
             Los resultados y puntajes de cada fase
             serán publicados en esta sección.
-
-            Los participantes recibirán también
-            sus resultados individuales mediante
-            el correo electrónico registrado.
-
+            Cada participante recibirá también sus
+            resultados individuales por correo electrónico.
         </p>
 
-        <div class="notice" id="result-list">
+        <div class="result-grid" id="result-list">
 
-            Aún no se han publicado resultados oficiales.
+            <article class="result-card">
+
+                <span class="kicker">16 ene. 2027</span>
+
+                <h3>Primera fase</h3>
+
+                <p>Resultados pendientes de publicación.</p>
+
+            </article>
+
+            <article class="result-card">
+
+                <span class="kicker">6 feb. 2027</span>
+
+                <h3>Segunda fase</h3>
+
+                <p>Resultados pendientes de publicación.</p>
+
+            </article>
+
+            <article class="result-card">
+
+                <span class="kicker">6 mar. 2027</span>
+
+                <h3>Tercera fase</h3>
+
+                <p>Resultados pendientes de publicación.</p>
+
+            </article>
 
         </div>
+
+        <p class="note">
+            Plazos máximos de publicación: 3 días para
+            la primera fase, 7 días para la segunda
+            y 14 días para la tercera.
+            El plazo de reclamaciones es de 48 horas
+            desde la comunicación oficial de los resultados.
+        </p>
 
     </div>
 
 </section>
 
-<!-- ======================================
-     PREGUNTAS FRECUENTES
-======================================= -->
+<!-- PREGUNTAS FRECUENTES -->
 
 <section class="section soft" id="preguntas">
 
@@ -774,125 +1779,97 @@
 
         <h2>Preguntas frecuentes</h2>
 
-        <details>
+        <div class="faq">
 
-            <summary>
-                ¿La inscripción tiene algún costo?
-            </summary>
+            <details>
 
-            <p>
+                <summary>
+                    ¿La inscripción tiene algún costo?
+                </summary>
 
-                No. La inscripción y participación
-                en Quantum Core Cup son completamente
-                gratuitas.
+                <p>
+                    No. La participación en Quantum Core Cup
+                    es completamente gratuita.
+                </p>
 
-            </p>
+            </details>
 
-        </details>
+            <details>
 
-        <details>
+                <summary>
+                    ¿Quiénes pueden participar?
+                </summary>
 
-            <summary>
-                ¿Quiénes pueden participar?
-            </summary>
+                <p>
+                    Estudiantes de Iberoamérica que cumplan
+                    los requisitos de elegibilidad y cuenten
+                    con dominio suficiente del español.
+                </p>
 
-            <p>
+            </details>
 
-                Estudiantes de Iberoamérica que cumplan
-                los requisitos de elegibilidad de
-                alguna de las tres categorías y cuenten
-                con dominio suficiente del español.
-                Los requisitos específicos se detallan
-                en las bases oficiales.
+            <details>
 
-            </p>
+                <summary>
+                    ¿En qué idioma serán las evaluaciones?
+                </summary>
 
-        </details>
+                <p>
+                    Todas las evaluaciones serán realizadas
+                    íntegramente en español.
+                </p>
 
-        <details>
+            </details>
 
-            <summary>
-                ¿En qué idioma serán las evaluaciones?
-            </summary>
+            <details>
 
-            <p>
+                <summary>
+                    ¿Qué dispositivos necesito?
+                </summary>
 
-                Todas las evaluaciones serán realizadas
-                íntegramente en español.
+                <p>
+                    Una computadora con cámara web operativa,
+                    un segundo dispositivo con cámara para
+                    visualizar la pantalla y el área de trabajo,
+                    y una conexión estable a Internet.
+                </p>
 
-            </p>
+            </details>
 
-        </details>
+            <details>
 
-        <details>
+                <summary>
+                    ¿Qué materiales están permitidos?
+                </summary>
 
-            <summary>
-                ¿Qué dispositivos necesito?
-            </summary>
+                <p>
+                    Calculadora científica no programable,
+                    papel en blanco, lápiz, borrador y tajador.
+                    La tabla periódica será proporcionada
+                    junto con cada evaluación.
+                </p>
 
-            <p>
+            </details>
 
-                Una computadora con cámara web operativa,
-                un segundo dispositivo con cámara que
-                permita visualizar la pantalla y el área
-                de trabajo, y una conexión estable
-                a Internet.
+            <details>
 
-            </p>
+                <summary>
+                    ¿Cómo puedo presentar una reclamación?
+                </summary>
 
-        </details>
+                <p>
+                    Mediante el correo oficial
+                    <a href="mailto:quantumcore2025@gmail.com">
+                        quantumcore2025@gmail.com
+                    </a>,
+                    dentro de las 48 horas posteriores
+                    a la comunicación de los resultados,
+                    según las disposiciones de las bases.
+                </p>
 
-        <details>
+            </details>
 
-            <summary>
-                ¿Qué materiales están permitidos?
-            </summary>
-
-            <p>
-
-                Calculadora científica no programable,
-                papel en blanco, lápiz, borrador y tajador.
-                La tabla periódica será proporcionada
-                junto con cada evaluación.
-
-            </p>
-
-        </details>
-
-        <details>
-
-            <summary>
-                ¿Cuándo se publicarán los resultados?
-            </summary>
-
-            <p>
-
-                Los plazos máximos son de tres días
-                para la primera fase, siete días para
-                la segunda fase y catorce días para
-                la tercera fase.
-
-            </p>
-
-        </details>
-
-        <details>
-
-            <summary>
-                ¿Cómo puedo presentar una reclamación?
-            </summary>
-
-            <p>
-
-                Mediante el correo electrónico oficial,
-                dentro de las 48 horas posteriores a la
-                comunicación oficial de los resultados,
-                siguiendo las disposiciones establecidas
-                en las bases.
-
-            </p>
-
-        </details>
+        </div>
 
     </div>
 
@@ -900,9 +1877,7 @@
 
 </main>
 
-<!-- ======================================
-     PIE DE PÁGINA
-======================================= -->
+<!-- PIE DE PÁGINA -->
 
 <footer>
 
@@ -913,8 +1888,9 @@
             <div class="organizer">
 
                 <img src="quantum-core.png"
-                     data-logo="organizador"
-                     alt="Logotipo de Quantum Core">
+                     alt="Logotipo de Quantum Core"
+                     width="100"
+                     height="100">
 
                 <div>
 
@@ -923,11 +1899,15 @@
                     <h3>Quantum Core</h3>
 
                     <p>
-
                         Iniciativa de difusión educativa
                         y científica en química.
-
                     </p>
+
+                    <a href="https://quantumcore-2025.github.io/"
+                       target="_blank"
+                       rel="noopener">
+                        Página institucional →
+                    </a>
 
                 </div>
 
@@ -951,38 +1931,20 @@
 
                 <h3>Canales oficiales</h3>
 
-                <a href="https://quantumcore-2025.github.io/"
-                   data-link="institucional"
-                   target="_blank"
-                   rel="noopener">
-
-                    Página institucional: Quantum Core
-
-                </a>
-
                 <a href="https://www.instagram.com/quantumcore_2025/"
-                   data-link="instagram"
                    target="_blank"
                    rel="noopener">
-
                     Instagram: @quantumcore_2025
-
                 </a>
 
                 <a href="https://www.youtube.com/channel/UCrTZycLzpES6k3M2YcFCOWw"
-                   data-link="youtube"
                    target="_blank"
                    rel="noopener">
-
                     YouTube: Quantum Core
-
                 </a>
 
-                <a href="mailto:quantumcore2025@gmail.com"
-                   data-link="correo">
-
+                <a href="mailto:quantumcore2025@gmail.com">
                     quantumcore2025@gmail.com
-
                 </a>
 
             </div>
@@ -1000,284 +1962,306 @@
 
 </footer>
 
-<!-- ======================================
-     CONFIGURACIÓN Y FUNCIONALIDADES
-======================================= -->
+<!-- CONFIGURACIÓN DE LA EDICIÓN -->
 
 <script src="edicion.js"></script>
 
 <script>
 
-    // MENÚ PARA CELULARES
+/* MENÚ RESPONSIVE */
 
-    const menu = document.getElementById("menu");
-    const nav = document.getElementById("nav");
+const menu = document.getElementById("menu");
+const nav = document.getElementById("nav");
 
-    function cerrarMenu() {
+function cerrarMenu() {
+    nav.classList.remove("open");
+    menu.setAttribute("aria-expanded", "false");
+    menu.textContent = "Menú";
+}
 
-        nav.classList.remove("open");
+menu.addEventListener("click", () => {
 
-        menu.setAttribute("aria-expanded", "false");
-        menu.setAttribute("aria-label", "Abrir menú");
-        menu.textContent = "☰";
+    const abierto = nav.classList.toggle("open");
 
+    menu.setAttribute(
+        "aria-expanded",
+        String(abierto)
+    );
+
+    menu.textContent = abierto ? "Cerrar" : "Menú";
+
+});
+
+nav.querySelectorAll("a").forEach(enlace => {
+
+    enlace.addEventListener("click", cerrarMenu);
+
+});
+
+document.addEventListener("keydown", evento => {
+
+    if (evento.key === "Escape") {
+        cerrarMenu();
     }
 
-    menu.addEventListener("click", () => {
+});
 
-        const abierto = nav.classList.toggle("open");
+/* CONFIGURACIÓN DINÁMICA */
 
-        menu.setAttribute(
-            "aria-expanded",
-            String(abierto)
-        );
+if (typeof EDICION !== "undefined") {
 
-        menu.setAttribute(
-            "aria-label",
-            abierto ? "Cerrar menú" : "Abrir menú"
-        );
+    document.title =
+        `${EDICION.nombre} ${EDICION.anio} | Olimpiada de Química`;
 
-        menu.textContent = abierto ? "✕" : "☰";
+    document.querySelectorAll("[data-year]")
+        .forEach(elemento => {
 
-    });
+            elemento.textContent = EDICION.anio;
 
-    nav.querySelectorAll("a").forEach(enlace => {
+        });
 
-        enlace.addEventListener("click", cerrarMenu);
+    document.getElementById("edition-label").textContent =
+        `${EDICION.numero.toUpperCase()} · IBEROAMÉRICA`;
 
-    });
+    document.querySelectorAll("[data-doc]")
+        .forEach(elemento => {
 
-    document.addEventListener("keydown", evento => {
+            const clave = elemento.dataset.doc;
 
-        if (evento.key === "Escape") {
+            if (EDICION.documentos?.[clave]) {
 
-            cerrarMenu();
-
-        }
-
-    });
-
-    // CARGA DE CONFIGURACIÓN
-
-    if (typeof EDICION !== "undefined") {
-
-        document.title =
-            `${EDICION.nombre} ${EDICION.anio} | Olimpiada de Química`;
-
-        document.querySelectorAll("[data-year]")
-            .forEach(elemento => {
-
-                elemento.textContent = EDICION.anio;
-
-            });
-
-        document.getElementById("edition-label")
-            .textContent = EDICION.numero.toUpperCase();
-
-        document.querySelectorAll("[data-doc]")
-            .forEach(elemento => {
-
-                const clave = elemento.dataset.doc;
-
-                if (EDICION.documentos[clave]) {
-
-                    elemento.href = EDICION.documentos[clave];
-
-                }
-
-            });
-
-        document.querySelectorAll("[data-logo]")
-            .forEach(elemento => {
-
-                const clave = elemento.dataset.logo;
-
-                if (EDICION.logotipos[clave]) {
-
-                    elemento.src = EDICION.logotipos[clave];
-
-                }
-
-            });
-
-        document.querySelectorAll("[data-link]")
-            .forEach(elemento => {
-
-                const clave = elemento.dataset.link;
-
-                if (EDICION.enlaces[clave]) {
-
-                    elemento.href = clave === "correo"
-                        ? "mailto:" + EDICION.enlaces[clave]
-                        : EDICION.enlaces[clave];
-
-                }
-
-            });
-
-        // CRONOGRAMA DINÁMICO
-
-        const timeline = document.getElementById("timeline");
-
-        if (Array.isArray(EDICION.cronograma)) {
-
-            timeline.replaceChildren();
-
-            EDICION.cronograma.forEach(evento => {
-
-                const bloque = document.createElement("div");
-                bloque.className = "event";
-
-                const fecha = document.createElement("time");
-                fecha.textContent = evento.fecha;
-
-                const titulo = document.createElement("h3");
-                titulo.textContent = evento.titulo;
-
-                const descripcion = document.createElement("p");
-                descripcion.textContent = evento.descripcion;
-
-                bloque.append(fecha, titulo, descripcion);
-
-                timeline.appendChild(bloque);
-
-            });
-
-        }
-
-        // CONTROL DE INSCRIPCIONES
-
-        function formatearFecha(valor) {
-
-            return new Intl.DateTimeFormat("es-PE", {
-
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-                timeZone: "America/Lima"
-
-            }).format(new Date(valor));
-
-        }
-
-        document.getElementById("reg-period").textContent =
-            `Del ${formatearFecha(EDICION.apertura)} al ${formatearFecha(EDICION.cierre)}.`;
-
-        function actualizarInscripcion() {
-
-            const ahora = Date.now();
-
-            const apertura = Date.parse(EDICION.apertura);
-            const cierre = Date.parse(EDICION.cierre);
-
-            const estado =
-                document.getElementById("reg-status");
-
-            const titulo =
-                document.getElementById("reg-title");
-
-            const boton =
-                document.getElementById("reg-button");
-
-            boton.removeAttribute("href");
-
-            boton.setAttribute("aria-disabled", "true");
-            boton.setAttribute("tabindex", "-1");
-
-            boton.className = "btn btn-disabled";
-
-            if (ahora > cierre) {
-
-                estado.textContent = "Inscripciones cerradas";
-
-                titulo.textContent = "Periodo finalizado";
-
-                boton.textContent = "Inscripción cerrada";
-
-            } else if (ahora < apertura) {
-
-                estado.textContent = "Próximamente";
-
-                titulo.textContent =
-                    `Apertura: ${formatearFecha(EDICION.apertura)}`;
-
-                boton.textContent = "Formulario próximamente";
-
-            } else if (!EDICION.inscripcionHabilitada) {
-
-                estado.textContent = "Formulario no disponible";
-
-                titulo.textContent =
-                    `Inscripción ${EDICION.anio}`;
-
-                boton.textContent = "Pendiente de habilitación";
-
-            } else {
-
-                estado.textContent = "Inscripciones abiertas";
-
-                titulo.textContent = "Inscríbete ahora";
-
-                boton.textContent = "Formulario oficial";
-
-                boton.href = EDICION.formulario;
-
-                boton.target = "_blank";
-                boton.rel = "noopener";
-
-                boton.removeAttribute("aria-disabled");
-                boton.removeAttribute("tabindex");
-
-                boton.className = "btn btn-primary";
+                elemento.href = EDICION.documentos[clave];
 
             }
 
-        }
+        });
 
-        actualizarInscripcion();
+    /* FECHAS */
 
-        setInterval(actualizarInscripcion, 30000);
+    function fechaLarga(valor) {
 
-        // RESULTADOS OFICIALES
+        return new Intl.DateTimeFormat("es-PE", {
 
-        const resultados =
-            document.getElementById("result-list");
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            timeZone: "America/Lima"
 
-        if (
-            Array.isArray(EDICION.resultados) &&
-            EDICION.resultados.length > 0
-        ) {
+        }).format(new Date(valor));
 
-            resultados.replaceChildren();
+    }
 
-            EDICION.resultados.forEach(resultado => {
+    function fechaCorta(valor) {
 
-                const parrafo = document.createElement("p");
+        return new Intl.DateTimeFormat("es-PE", {
 
-                const enlace = document.createElement("a");
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            timeZone: "America/Lima"
 
-                enlace.textContent = resultado.titulo;
+        }).format(
+            new Date(valor + "T12:00:00-05:00")
+        );
 
-                enlace.href = resultado.archivo;
+    }
 
-                enlace.target = "_blank";
+    document.getElementById("opening-date").textContent =
+        fechaLarga(EDICION.apertura);
 
-                enlace.rel = "noopener";
+    document.getElementById("closing-date").textContent =
+        fechaLarga(EDICION.cierre);
 
-                enlace.className = "text-link";
+    document.getElementById("reg-period").textContent =
+        `Del ${fechaLarga(EDICION.apertura)} al ${fechaLarga(EDICION.cierre)}.`;
 
-                parrafo.appendChild(enlace);
+    /* CRONOGRAMA */
 
-                resultados.appendChild(parrafo);
+    if (Array.isArray(EDICION.fases)) {
+
+        const tabla = document.getElementById("schedule");
+
+        tabla.replaceChildren();
+
+        EDICION.fases.forEach(fase => {
+
+            const fila = document.createElement("tr");
+
+            const nombre = document.createElement("th");
+
+            nombre.scope = "row";
+            nombre.textContent = fase.nombre;
+
+            fila.appendChild(nombre);
+
+            [
+                fechaCorta(fase.fecha),
+                fase.basico,
+                fase.intermedio,
+                fase.avanzado
+            ].forEach(valor => {
+
+                const celda = document.createElement("td");
+
+                celda.textContent = valor;
+
+                fila.appendChild(celda);
 
             });
+
+            tabla.appendChild(fila);
+
+        });
+
+    }
+
+    /* CONTROL DE INSCRIPCIONES */
+
+    function actualizarInscripcion() {
+
+        const ahora = Date.now();
+
+        const apertura = Date.parse(EDICION.apertura);
+        const cierre = Date.parse(EDICION.cierre);
+
+        const estado = document.getElementById("reg-status");
+        const titulo = document.getElementById("reg-title");
+        const boton = document.getElementById("reg-button");
+
+        const portada =
+            document.getElementById("hero-registration");
+
+        boton.removeAttribute("href");
+        boton.setAttribute("aria-disabled", "true");
+        boton.setAttribute("tabindex", "-1");
+        boton.className = "btn btn-disabled";
+
+        if (ahora > cierre) {
+
+            estado.textContent = "INSCRIPCIONES CERRADAS";
+
+            titulo.textContent = "Periodo finalizado";
+
+            boton.textContent = "Inscripción cerrada";
+
+            portada.textContent = "Inscripciones cerradas";
+
+        } else if (ahora < apertura) {
+
+            estado.textContent = "PRÓXIMAMENTE";
+
+            titulo.textContent =
+                `Apertura: ${fechaLarga(EDICION.apertura)}`;
+
+            boton.textContent = "Formulario próximamente";
+
+            portada.textContent =
+                "Inscripciones · " +
+                new Intl.DateTimeFormat("es-PE", {
+                    day: "numeric",
+                    month: "long",
+                    timeZone: "America/Lima"
+                }).format(new Date(EDICION.apertura));
+
+        } else if (!EDICION.inscripcionHabilitada) {
+
+            estado.textContent = "PENDIENTE DE HABILITACIÓN";
+
+            titulo.textContent = "Inscripción oficial";
+
+            boton.textContent = "Formulario no disponible";
+
+            portada.textContent = "Información de inscripción";
+
+        } else {
+
+            estado.textContent = "INSCRIPCIONES ABIERTAS";
+
+            titulo.textContent = "Inscríbete ahora";
+
+            boton.textContent = "Formulario oficial →";
+
+            portada.textContent = "Inscríbete ahora";
+
+            boton.href = EDICION.formulario;
+            boton.target = "_blank";
+            boton.rel = "noopener";
+
+            boton.removeAttribute("aria-disabled");
+            boton.removeAttribute("tabindex");
+
+            boton.className = "btn btn-primary";
 
         }
 
     }
+
+    actualizarInscripcion();
+
+    setInterval(actualizarInscripcion, 30000);
+
+    /* RESULTADOS OFICIALES */
+
+    if (Array.isArray(EDICION.fases)) {
+
+        const contenedor =
+            document.getElementById("result-list");
+
+        contenedor.replaceChildren();
+
+        EDICION.fases.forEach((fase, indice) => {
+
+            const tarjeta = document.createElement("article");
+
+            tarjeta.className = "result-card";
+
+            const fecha = document.createElement("span");
+            fecha.className = "kicker";
+            fecha.textContent = fechaCorta(fase.fecha);
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = fase.nombre;
+
+            tarjeta.append(fecha, titulo);
+
+            const publicados = (EDICION.resultados || [])
+                .filter(resultado => resultado.fase === indice + 1);
+
+            if (publicados.length === 0) {
+
+                const aviso = document.createElement("p");
+
+                aviso.textContent =
+                    "Resultados pendientes de publicación.";
+
+                tarjeta.appendChild(aviso);
+
+            } else {
+
+                publicados.forEach(resultado => {
+
+                    const enlace = document.createElement("a");
+
+                    enlace.textContent = resultado.titulo;
+                    enlace.href = resultado.archivo;
+                    enlace.target = "_blank";
+                    enlace.rel = "noopener";
+
+                    tarjeta.appendChild(enlace);
+
+                });
+
+            }
+
+            contenedor.appendChild(tarjeta);
+
+        });
+
+    }
+
+}
 
 </script>
 
 </body>
-
 </html>
