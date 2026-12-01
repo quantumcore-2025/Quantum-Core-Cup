@@ -1,5 +1,8 @@
-QUANTUM CORE CUP — SITIO WEB
-Abrir index.html en el navegador para ver la web local. Mantener assets y edicion.js junto al HTML.
-Publicación: subir los archivos de esta carpeta a un repositorio GitHub y activar Settings > Pages > Deploy from a branch (main, /root). No se ha publicado todavía.
-Actualizar edicion.js con los enlaces oficiales aprobados y fechas. Para futuras ediciones, archivar la edición anterior y actualizar el año y textos de estado en index.html y edicion.js. Los tres logos proporcionados están en assets.
-No hay servidor ni formulario propio; el sitio enlazará al formulario externo cuando esté disponible. No publicar bases provisionales como definitivas.
+QUANTUM CORE CUP 2027 — PUBLICACIÓN
+1. Extraer el ZIP. En GitHub, abrir quantumcore-2025/Quantum-Core-Cup, rama main.
+2. Subir todos los archivos de esta carpeta a la raíz del repositorio (no subir la carpeta contenedora). Reemplazar index.html y edicion.js; conservar README y otros archivos existentes.
+3. Commit changes. Verificar Settings > Pages: main / (root).
+4. Comprobar https://quantumcore-2025.github.io/Quantum-Core-Cup/ y abrir los cuatro PDF.
+5. La inscripción está deshabilitada deliberadamente (habilitada: false en edicion.js). Tras aprobar el tratamiento de datos, probar el formulario y publicarlo para el público autorizado, cambiar a true. La página muestra el enlace desde el 5 de diciembre de 2026 (00:00, Perú) y deja de mostrarlo el 15 de enero de 2027 (00:00, Perú). Horas elegidas como supuesto técnico, no acuerdo del comité. Cerrar el formulario también en Google Forms: ocultar el enlace no impide usar su URL directa.
+6. Para publicar resultados: subir el PDF correspondiente y añadir {titulo: '...', url: 'archivo.pdf'} en resultados de edicion.js. Evitar datos personales innecesarios.
+7. No se ha modificado el PDF de las bases ni los temarios. Antes de publicar, confirmar el criterio de premiación, privacidad de menores y derechos de adaptación del temario avanzado.
