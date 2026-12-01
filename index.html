@@ -362,7 +362,7 @@ nav a:not(.btn):hover {
 }
 
 .hero-logo img {
-    width: min(100%, 350px);
+    width: min(100%, 500px);
     height: auto;
     aspect-ratio: 1;
     object-fit: contain;
@@ -905,7 +905,7 @@ footer a:hover {
     }
 
     .hero-logo img {
-        width: 205px;
+    width: min(100%, 280px);
     }
 
     .hero h1 {
@@ -2021,7 +2021,7 @@ if (typeof EDICION !== "undefined") {
         });
 
     document.getElementById("edition-label").textContent =
-        `${EDICION.numero.toUpperCase()} · IBEROAMÉRICA`;
+        `${EDICION.numero.toUpperCase()};
 
     document.querySelectorAll("[data-doc]")
         .forEach(elemento => {
