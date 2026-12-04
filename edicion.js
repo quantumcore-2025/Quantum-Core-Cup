@@ -86,7 +86,7 @@ const EDICION = {
     ],
 
     // PROBLEMAS PREPARATORIOS
-    // Exclusivos de Avanzado - Tercera fase.
+    // Exclusivos de Avanzado - Segunda y tercera fase.
     // Publicación junto con los resultados de la primera fase.
     // Soluciones sin fecha de publicación establecida.
 
