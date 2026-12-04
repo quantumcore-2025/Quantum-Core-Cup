@@ -13,7 +13,7 @@ const EDICION = {
 
     // INSCRIPCIONES
 
-    inscripcionHabilitada: false,
+    inscripcionHabilitada: true,
 
     apertura: "2026-12-05T00:00:00-05:00",
     cierre: "2027-01-14T23:59:59-05:00",
