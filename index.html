@@ -6,23 +6,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#082E58">
-
 <meta name="description" content="Quantum Core Cup 2027. Olimpiada de química gratuita, virtual y en español, organizada por Quantum Core.">
 
 <title>Quantum Core Cup 2027 | Olimpiada de Química</title>
 
 <link rel="icon" type="image/png" href="qcc-color.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
 
-/* =====================================
-   IDENTIDAD VISUAL
-===================================== */
+/* IDENTIDAD VISUAL */
 
 :root {
     --navy: #082E58;
@@ -39,9 +34,7 @@
     --shadow: 0 8px 30px rgba(8,46,88,.07);
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
     scroll-behavior: smooth;
@@ -50,7 +43,7 @@ html {
 
 body {
     margin: 0;
-    background: var(--white);
+    background: white;
     color: var(--text);
     font-family: "Roboto", Arial, sans-serif;
     font-size: 16px;
@@ -63,7 +56,7 @@ img {
     height: auto;
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
     font-family: "Montserrat", Arial, sans-serif;
     color: var(--navy);
     line-height: 1.25;
@@ -76,9 +69,7 @@ h2 {
     margin-bottom: 18px;
 }
 
-p {
-    margin-top: 0;
-}
+p { margin-top: 0; }
 
 a {
     color: var(--green-dark);
@@ -92,22 +83,16 @@ summary:focus-visible {
     outline-offset: 4px;
 }
 
-button {
-    font: inherit;
-}
+button { font: inherit; }
+[hidden] { display: none !important; }
 
 .wrap {
     width: min(1140px, 91%);
     margin: 0 auto;
 }
 
-.section {
-    padding: 65px 0;
-}
-
-.soft {
-    background: var(--light);
-}
+.section { padding: 65px 0; }
+.soft { background: var(--light); }
 
 .kicker {
     font-family: "Montserrat", sans-serif;
@@ -145,9 +130,7 @@ button {
     top: 10px;
 }
 
-/* =====================================
-   ENCABEZADO Y NAVEGACIÓN
-===================================== */
+/* NAVEGACIÓN */
 
 header {
     position: sticky;
@@ -162,7 +145,7 @@ header {
     align-items: center;
     justify-content: space-between;
     min-height: 78px;
-    gap: 24px;
+    gap: 20px;
 }
 
 .brand {
@@ -184,7 +167,6 @@ header {
     font-family: "Montserrat", sans-serif;
     font-size: .83rem;
     font-weight: 800;
-    line-height: 1.4;
 }
 
 .brand small {
@@ -196,19 +178,17 @@ header {
 nav {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
 }
 
 nav a {
-    font-size: .86rem;
+    font-size: .82rem;
     font-weight: 700;
     color: var(--navy);
     white-space: nowrap;
 }
 
-nav a:not(.btn):hover {
-    color: var(--green);
-}
+nav a:not(.btn):hover { color: var(--green); }
 
 .menu-button {
     display: none;
@@ -220,9 +200,7 @@ nav a:not(.btn):hover {
     cursor: pointer;
 }
 
-/* =====================================
-   BOTONES
-===================================== */
+/* BOTONES */
 
 .btn {
     display: inline-flex;
@@ -274,26 +252,15 @@ nav a:not(.btn):hover {
     margin: 24px 0;
 }
 
-.text-link {
-    font-weight: 700;
-}
+.text-link { font-weight: 700; }
+.text-link:hover { text-decoration: underline; }
 
-.text-link:hover {
-    text-decoration: underline;
-}
-
-/* =====================================
-   PORTADA
-===================================== */
+/* PORTADA */
 
 .hero {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(
-        115deg,
-        #FFFFFF 15%,
-        #E6F3EF 100%
-    );
+    background: linear-gradient(115deg,#FFFFFF 15%,#E6F3EF 100%);
     padding: 65px 0;
     border-bottom: 4px solid var(--gold);
 }
@@ -333,7 +300,7 @@ nav a:not(.btn):hover {
 }
 
 .hero h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-size: clamp(2.5rem,5vw,4rem);
     font-weight: 800;
     letter-spacing: -1.7px;
     line-height: 1.1;
@@ -362,8 +329,7 @@ nav a:not(.btn):hover {
 }
 
 .hero-logo img {
-    width: min(100%, 500px);
-    height: auto;
+    width: min(100%,500px);
     aspect-ratio: 1;
     object-fit: contain;
 }
@@ -374,9 +340,7 @@ nav a:not(.btn):hover {
     margin-bottom: 0;
 }
 
-/* =====================================
-   CARACTERÍSTICAS
-===================================== */
+/* CARACTERÍSTICAS */
 
 .facts {
     background: var(--navy);
@@ -385,7 +349,7 @@ nav a:not(.btn):hover {
 
 .fact-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4,1fr);
     padding: 25px 0;
 }
 
@@ -395,16 +359,12 @@ nav a:not(.btn):hover {
     border-right: 1px solid rgba(255,255,255,.2);
 }
 
-.fact:last-child {
-    border-right: none;
-}
+.fact:last-child { border-right: none; }
 
 .fact strong {
     display: block;
     font-family: "Montserrat", sans-serif;
     font-size: 1.18rem;
-    font-weight: 700;
-    color: white;
 }
 
 .fact span {
@@ -414,9 +374,7 @@ nav a:not(.btn):hover {
     margin-top: 4px;
 }
 
-/* =====================================
-   SOBRE LA OLIMPIADA
-===================================== */
+/* SOBRE LA OLIMPIADA */
 
 .about-grid {
     display: grid;
@@ -432,21 +390,14 @@ nav a:not(.btn):hover {
     padding: 28px;
 }
 
-.about-box h3 {
-    font-size: 1.2rem;
-}
+.about-box h3 { font-size: 1.2rem; }
+.about-box p:last-child { margin-bottom: 0; }
 
-.about-box p:last-child {
-    margin-bottom: 0;
-}
-
-/* =====================================
-   CATEGORÍAS
-===================================== */
+/* CATEGORÍAS */
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 22px;
     margin: 28px 0;
 }
@@ -462,13 +413,8 @@ nav a:not(.btn):hover {
     flex-direction: column;
 }
 
-.category:nth-child(2) {
-    border-top-color: var(--navy);
-}
-
-.category:nth-child(3) {
-    border-top-color: var(--gold);
-}
+.category:nth-child(2) { border-top-color: var(--navy); }
+.category:nth-child(3) { border-top-color: var(--gold); }
 
 .category-number {
     color: var(--green-dark);
@@ -482,9 +428,7 @@ nav a:not(.btn):hover {
     margin: 10px 0 15px;
 }
 
-.category p {
-    font-size: .94rem;
-}
+.category p { font-size: .94rem; }
 
 .category ul {
     padding-left: 19px;
@@ -492,13 +436,8 @@ nav a:not(.btn):hover {
     margin: 0 0 22px;
 }
 
-.category li {
-    margin: 6px 0;
-}
-
-.category .text-link {
-    margin-top: auto;
-}
+.category li { margin: 6px 0; }
+.category .text-link { margin-top: auto; }
 
 .note {
     font-size: .85rem;
@@ -506,13 +445,11 @@ nav a:not(.btn):hover {
     margin-top: 20px;
 }
 
-/* =====================================
-   DOCUMENTOS OFICIALES
-===================================== */
+/* DOCUMENTOS OFICIALES */
 
 .document-grid {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 18px;
     margin-top: 28px;
 }
@@ -528,9 +465,7 @@ nav a:not(.btn):hover {
     transition: border-color .2s;
 }
 
-.document:hover {
-    border-color: var(--green);
-}
+.document:hover { border-color: var(--green); }
 
 .document-top {
     display: flex;
@@ -575,9 +510,7 @@ nav a:not(.btn):hover {
     font-size: .82rem;
 }
 
-/* =====================================
-   CRONOGRAMA
-===================================== */
+/* CRONOGRAMA */
 
 .registration-dates {
     display: grid;
@@ -594,9 +527,7 @@ nav a:not(.btn):hover {
     padding: 20px;
 }
 
-.date-card:last-child {
-    border-left-color: var(--gold);
-}
+.date-card:last-child { border-left-color: var(--gold); }
 
 .date-card span {
     display: block;
@@ -635,35 +566,23 @@ thead th {
     color: white;
 }
 
-tbody th {
-    color: var(--navy);
-}
+tbody th { color: var(--navy); }
 
-tbody td,
-tbody th {
+tbody td, tbody th {
     border-bottom: 1px solid var(--border);
 }
 
-tbody tr:nth-child(even) {
-    background: var(--mint);
-}
+tbody tr:nth-child(even) { background: var(--mint); }
 
-/* =====================================
-   INSCRIPCIÓN
-===================================== */
+/* INSCRIPCIÓN */
 
 .signup {
     background: var(--navy);
     color: white;
 }
 
-.signup .kicker {
-    color: var(--gold);
-}
-
-.signup h2 {
-    color: white;
-}
+.signup .kicker { color: var(--gold); }
+.signup h2 { color: white; }
 
 .signup-grid {
     display: grid;
@@ -687,17 +606,11 @@ tbody tr:nth-child(even) {
 
 .signup-box h3 {
     font-size: 1.25rem;
-    color: var(--navy);
     margin-bottom: 12px;
 }
 
-.signup-box p {
-    color: var(--muted);
-}
-
-.signup-box .btn {
-    width: 100%;
-}
+.signup-box p { color: var(--muted); }
+.signup-box .btn { width: 100%; }
 
 .status {
     display: inline-block;
@@ -710,22 +623,23 @@ tbody tr:nth-child(even) {
     margin-bottom: 16px;
 }
 
-/* =====================================
-   RESULTADOS
-===================================== */
+/* PREPARATORIOS, EXÁMENES Y RESULTADOS */
 
-.result-grid {
+.result-grid,
+.resource-grid {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 18px;
     margin: 25px 0;
 }
 
-.result-card {
+.result-card,
+.resource-card {
     background: var(--light);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 23px;
+    min-width: 0;
 }
 
 .result-card h3 {
@@ -733,9 +647,10 @@ tbody tr:nth-child(even) {
     margin: 8px 0 14px;
 }
 
-.result-card p {
+.result-card p,
+.resource-card p {
     color: var(--muted);
-    font-size: .87rem;
+    font-size: .85rem;
     margin-bottom: 0;
 }
 
@@ -746,9 +661,84 @@ tbody tr:nth-child(even) {
     font-size: .88rem;
 }
 
-/* =====================================
-   PREGUNTAS FRECUENTES
-===================================== */
+.resource-card {
+    background: white;
+    border-top: 4px solid var(--green);
+    box-shadow: var(--shadow);
+}
+
+.resource-card:nth-child(2) {
+    border-top-color: var(--navy);
+}
+
+.resource-card:nth-child(3) {
+    border-top-color: var(--gold);
+}
+
+.resource-card > h3 {
+    font-size: 1.3rem;
+    margin: 10px 0 20px;
+}
+
+.resource-group {
+    padding: 17px 0;
+    border-top: 1px solid var(--border);
+}
+
+.resource-group:last-child { padding-bottom: 0; }
+
+.resource-group h4 {
+    font-size: .92rem;
+    margin: 0 0 10px;
+}
+
+.resource-date {
+    display: block;
+    font-size: .73rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.resource-item { margin: 8px 0; }
+
+.resource-pending {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    background: var(--light);
+    color: var(--muted);
+    font-size: .81rem;
+}
+
+.resource-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: white;
+    font-weight: 700;
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+    transition: background .2s;
+}
+
+.resource-link:hover {
+    background: var(--mint);
+}
+
+.resource-link svg,
+.resource-pending svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--green-dark);
+}
+
+/* PREGUNTAS FRECUENTES */
 
 .faq {
     margin-top: 25px;
@@ -776,9 +766,7 @@ details p {
     font-size: .93rem;
 }
 
-/* =====================================
-   PIE DE PÁGINA
-===================================== */
+/* PIE DE PÁGINA */
 
 footer {
     background: var(--navy-dark);
@@ -806,9 +794,7 @@ footer a {
     overflow-wrap: anywhere;
 }
 
-footer a:hover {
-    color: var(--gold);
-}
+footer a:hover { color: var(--gold); }
 
 .organizer {
     display: flex;
@@ -819,8 +805,7 @@ footer a:hover {
 .organizer img {
     width: 100px;
     height: 100px;
-    min-width: 100px;
-    max-width: 100px;
+    flex-shrink: 0;
     object-fit: contain;
 }
 
@@ -831,12 +816,51 @@ footer a:hover {
     letter-spacing: 1px;
 }
 
-.organizer h3 {
-    margin: 7px 0;
+.organizer h3 { margin: 7px 0; }
+.organizer p { font-size: .83rem; }
+
+.footer-contact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+    font-size: .85rem;
 }
 
-.organizer p {
-    font-size: .83rem;
+.footer-contact svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: var(--gold);
+}
+
+.footer-contact a { margin: 0; }
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 16px 0 22px;
+}
+
+footer .social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    border-radius: 5px;
+}
+
+.social-links svg {
+    width: 22px;
+    height: 22px;
+}
+
+footer .social-links a:hover {
+    background: rgba(255,255,255,.07);
+    color: var(--gold);
 }
 
 .copyright {
@@ -847,15 +871,11 @@ footer a:hover {
     font-size: .76rem;
 }
 
-/* =====================================
-   ADAPTACIÓN A TABLETS Y CELULARES
-===================================== */
+/* DISEÑO RESPONSIVE */
 
-@media (max-width: 1050px) {
+@media (max-width: 1250px) {
 
-    .menu-button {
-        display: block;
-    }
+    .menu-button { display: block; }
 
     nav {
         display: none;
@@ -867,6 +887,8 @@ footer a:hover {
         background: white;
         border-bottom: 1px solid var(--border);
         box-shadow: var(--shadow);
+        max-height: calc(100vh - 78px);
+        overflow-y: auto;
     }
 
     nav.open {
@@ -886,6 +908,7 @@ footer a:hover {
     .document-grid,
     .signup-grid,
     .result-grid,
+    .resource-grid,
     .registration-dates,
     .footer-grid {
         grid-template-columns: 1fr;
@@ -896,60 +919,35 @@ footer a:hover {
         text-align: center;
     }
 
-    .hero-grid {
-        gap: 22px;
-    }
-
-    .hero-logo {
-        grid-row: 1;
-    }
-
-    .hero-logo img {
-    width: min(100%, 280px);
-    }
+    .hero-grid { gap: 22px; }
+    .hero-logo { grid-row: 1; }
+    .hero-logo img { width: min(100%,280px); }
 
     .hero h1 {
         font-size: 2.5rem;
         letter-spacing: -1px;
     }
 
-    .goldline {
-        margin: 20px auto;
-    }
-
-    .buttons {
-        justify-content: center;
-    }
+    .goldline { margin: 20px auto; }
+    .buttons { justify-content: center; }
 
     .fact-grid {
         grid-template-columns: repeat(2,1fr);
         gap: 22px 0;
     }
 
-    .fact:nth-child(2) {
-        border-right: none;
-    }
+    .fact:nth-child(2) { border-right: none; }
+    .fact strong { font-size: 1rem; }
 
-    .fact strong {
-        font-size: 1rem;
-    }
-
-    .section {
-        padding: 42px 0;
-    }
+    .section { padding: 42px 0; }
 
     .brand img {
         width: 48px;
         height: 48px;
     }
 
-    .brand strong {
-        font-size: .72rem;
-    }
-
-    .brand small {
-        font-size: .66rem;
-    }
+    .brand strong { font-size: .72rem; }
+    .brand small { font-size: .66rem; }
 
     .navbar {
         min-height: 70px;
@@ -959,35 +957,87 @@ footer a:hover {
     .organizer img {
         width: 80px;
         height: 80px;
-        min-width: 80px;
-        max-width: 80px;
     }
 
     .signup-box,
     .category,
-    .document {
+    .document,
+    .resource-card {
         padding: 20px;
     }
 
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    * {
-        transition: none !important;
-    }
-
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
 }
 
 </style>
-
 </head>
 
 <body>
+
+<!-- ICONOS REUTILIZABLES -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="0" height="0"
+     style="position:absolute;overflow:hidden"
+     aria-hidden="true">
+
+    <symbol id="icon-document" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.7" stroke-linejoin="round"
+           stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6M8 13h8M8 17h8"/>
+        </g>
+    </symbol>
+
+    <symbol id="icon-solution" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor"
+           stroke-width="1.7" stroke-linejoin="round"
+           stroke-linecap="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6M8 15l3 3 5-6"/>
+        </g>
+    </symbol>
+
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"/>
+        </g>
+    </symbol>
+
+    <symbol id="icon-youtube" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2.5" y="5" width="19" height="14" rx="4"/>
+            <path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/>
+        </g>
+    </symbol>
+
+    <symbol id="icon-linkedin" viewBox="0 0 24 24">
+        <path fill="currentColor"
+              d="M5 3a2.2 2.2 0 1 0 0 4.4A2.2 2.2 0 0 0 5 3zM3 9h4v12H3zM10 9h4v1.6c1-1.5 2.4-2 3.8-2 3.5 0 4.2 2.4 4.2 5.5V21h-4v-6c0-2-.5-3-2-3s-2 1-2 3v6h-4z"/>
+    </symbol>
+
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m3 7 9 6 9-6"/>
+        </g>
+    </symbol>
+
+    <symbol id="icon-location" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+        </g>
+    </symbol>
+
+</svg>
 
 <a class="skip" href="#inicio">Saltar al contenido</a>
 
@@ -998,23 +1048,16 @@ footer a:hover {
     <div class="wrap navbar">
 
         <a class="brand" href="#inicio">
-
-            <img src="qcc-color.png"
-                 alt="Logotipo de QCC"
-                 width="58"
-                 height="58">
-
+            <img src="qcc-color.png" alt="Logotipo de QCC"
+                 width="58" height="58">
             <div>
                 <strong>QUANTUM CORE CUP</strong>
                 <small>Olimpiada de Química</small>
             </div>
-
         </a>
 
-        <button id="menu"
-                class="menu-button"
-                aria-controls="nav"
-                aria-expanded="false">
+        <button id="menu" class="menu-button"
+                aria-controls="nav" aria-expanded="false">
             Menú
         </button>
 
@@ -1024,6 +1067,8 @@ footer a:hover {
             <a href="#categorias">Categorías</a>
             <a href="#documentos">Documentos</a>
             <a href="#cronograma">Cronograma</a>
+            <a href="#preparatorios">Preparatorios</a>
+            <a href="#examenes">Exámenes</a>
             <a href="#resultados">Resultados</a>
 
             <a class="btn btn-primary" href="#inscripcion">
@@ -1068,13 +1113,11 @@ footer a:hover {
             <div class="buttons">
 
                 <a class="btn btn-primary"
-                   href="#inscripcion"
-                   id="hero-registration">
+                   href="#inscripcion" id="hero-registration">
                     Inscripciones · 5 de diciembre
                 </a>
 
-                <a class="btn btn-outline"
-                   href="#documentos">
+                <a class="btn btn-outline" href="#documentos">
                     Bases y temarios
                 </a>
 
@@ -1084,8 +1127,7 @@ footer a:hover {
                 Organizada por
                 <a class="text-link"
                    href="https://quantumcore-2025.github.io/"
-                   target="_blank"
-                   rel="noopener">
+                   target="_blank" rel="noopener">
                     Quantum Core
                 </a>
             </p>
@@ -1096,8 +1138,7 @@ footer a:hover {
 
             <img src="qcc-color.png"
                  alt="Logotipo oficial de Quantum Core Cup"
-                 width="350"
-                 height="350">
+                 width="350" height="350">
 
         </div>
 
@@ -1144,9 +1185,7 @@ footer a:hover {
         <div>
 
             <p class="kicker">La competencia</p>
-
             <h2>Química más allá del aula</h2>
-
             <div class="goldline"></div>
 
             <p>
@@ -1190,8 +1229,7 @@ footer a:hover {
 
             <a class="text-link"
                href="https://quantumcore-2025.github.io/"
-               target="_blank"
-               rel="noopener">
+               target="_blank" rel="noopener">
                 Conoce Quantum Core →
             </a>
 
@@ -1208,7 +1246,6 @@ footer a:hover {
     <div class="wrap">
 
         <p class="kicker">Participación</p>
-
         <h2>Categorías de la olimpiada</h2>
 
         <p class="lead">
@@ -1222,7 +1259,6 @@ footer a:hover {
             <article class="category">
 
                 <span class="category-number">01</span>
-
                 <h3>Básico</h3>
 
                 <p>
@@ -1239,8 +1275,7 @@ footer a:hover {
                 <a class="text-link"
                    href="temario-basico-2027.pdf"
                    data-doc="basico"
-                   target="_blank"
-                   rel="noopener">
+                   target="_blank" rel="noopener">
                     Consultar temario →
                 </a>
 
@@ -1249,7 +1284,6 @@ footer a:hover {
             <article class="category">
 
                 <span class="category-number">02</span>
-
                 <h3>Intermedio</h3>
 
                 <p>
@@ -1266,8 +1300,7 @@ footer a:hover {
                 <a class="text-link"
                    href="temario-intermedio-2027.pdf"
                    data-doc="intermedio"
-                   target="_blank"
-                   rel="noopener">
+                   target="_blank" rel="noopener">
                     Consultar temario →
                 </a>
 
@@ -1276,7 +1309,6 @@ footer a:hover {
             <article class="category">
 
                 <span class="category-number">03</span>
-
                 <h3>Avanzado</h3>
 
                 <p>
@@ -1293,8 +1325,7 @@ footer a:hover {
                 <a class="text-link"
                    href="temario-avanzado-2027.pdf"
                    data-doc="avanzado"
-                   target="_blank"
-                   rel="noopener">
+                   target="_blank" rel="noopener">
                     Consultar temario →
                 </a>
 
@@ -1306,9 +1337,7 @@ footer a:hover {
 
             <details>
 
-                <summary>
-                    Requisitos para estudiantes peruanos
-                </summary>
+                <summary>Requisitos para estudiantes peruanos</summary>
 
                 <p>
                     Los grados escolares corresponden
@@ -1345,9 +1374,7 @@ footer a:hover {
 
             <details>
 
-                <summary>
-                    Requisitos para estudiantes no peruanos
-                </summary>
+                <summary>Requisitos para estudiantes no peruanos</summary>
 
                 <p>
                     Las edades se determinan al
@@ -1382,10 +1409,8 @@ footer a:hover {
         <p class="note">
             Consulta las
             <a class="text-link"
-               href="bases-2027.pdf"
-               data-doc="bases"
-               target="_blank"
-               rel="noopener">
+               href="bases-2027.pdf" data-doc="bases"
+               target="_blank" rel="noopener">
                 bases oficiales
             </a>
             para conocer las condiciones completas.
@@ -1402,150 +1427,86 @@ footer a:hover {
     <div class="wrap">
 
         <p class="kicker">Documentación</p>
-
         <h2>Bases y temarios oficiales</h2>
 
         <p class="lead">
             Consulta o descarga los documentos oficiales
-            de Quantum Core Cup 2027 en formato PDF.
+            de Quantum Core Cup <span data-year>2027</span>
+            en formato PDF.
         </p>
 
         <div class="document-grid">
 
             <article class="document">
-
                 <div class="document-top">
-
                     <span class="document-icon">PDF</span>
-
                     <div>
                         <h3>Bases de participación</h3>
                         <p>Reglamento oficial · 5 páginas</p>
                     </div>
-
                 </div>
-
                 <div class="document-actions">
-
                     <a class="btn btn-outline"
-                       href="bases-2027.pdf"
-                       data-doc="bases"
-                       target="_blank"
-                       rel="noopener">
-                        Consultar
-                    </a>
-
+                       href="bases-2027.pdf" data-doc="bases"
+                       target="_blank" rel="noopener">Consultar</a>
                     <a class="btn btn-primary"
-                       href="bases-2027.pdf"
-                       data-doc="bases"
-                       download>
-                        Descargar ↓
-                    </a>
-
+                       href="bases-2027.pdf" data-doc="bases"
+                       download>Descargar ↓</a>
                 </div>
-
             </article>
 
             <article class="document">
-
                 <div class="document-top">
-
                     <span class="document-icon">PDF</span>
-
                     <div>
                         <h3>Temario Básico</h3>
                         <p>Química general · 1 página</p>
                     </div>
-
                 </div>
-
                 <div class="document-actions">
-
                     <a class="btn btn-outline"
-                       href="temario-basico-2027.pdf"
-                       data-doc="basico"
-                       target="_blank"
-                       rel="noopener">
-                        Consultar
-                    </a>
-
+                       href="temario-basico-2027.pdf" data-doc="basico"
+                       target="_blank" rel="noopener">Consultar</a>
                     <a class="btn btn-primary"
-                       href="temario-basico-2027.pdf"
-                       data-doc="basico"
-                       download>
-                        Descargar ↓
-                    </a>
-
+                       href="temario-basico-2027.pdf" data-doc="basico"
+                       download>Descargar ↓</a>
                 </div>
-
             </article>
 
             <article class="document">
-
                 <div class="document-top">
-
                     <span class="document-icon">PDF</span>
-
                     <div>
                         <h3>Temario Intermedio</h3>
                         <p>Cuatro áreas académicas · 3 páginas</p>
                     </div>
-
                 </div>
-
                 <div class="document-actions">
-
                     <a class="btn btn-outline"
-                       href="temario-intermedio-2027.pdf"
-                       data-doc="intermedio"
-                       target="_blank"
-                       rel="noopener">
-                        Consultar
-                    </a>
-
+                       href="temario-intermedio-2027.pdf" data-doc="intermedio"
+                       target="_blank" rel="noopener">Consultar</a>
                     <a class="btn btn-primary"
-                       href="temario-intermedio-2027.pdf"
-                       data-doc="intermedio"
-                       download>
-                        Descargar ↓
-                    </a>
-
+                       href="temario-intermedio-2027.pdf" data-doc="intermedio"
+                       download>Descargar ↓</a>
                 </div>
-
             </article>
 
             <article class="document">
-
                 <div class="document-top">
-
                     <span class="document-icon">PDF</span>
-
                     <div>
                         <h3>Temario Avanzado</h3>
                         <p>Contenidos y niveles · 8 páginas</p>
                     </div>
-
                 </div>
-
                 <div class="document-actions">
-
                     <a class="btn btn-outline"
-                       href="temario-avanzado-2027.pdf"
-                       data-doc="avanzado"
-                       target="_blank"
-                       rel="noopener">
-                        Consultar
-                    </a>
-
+                       href="temario-avanzado-2027.pdf" data-doc="avanzado"
+                       target="_blank" rel="noopener">Consultar</a>
                     <a class="btn btn-primary"
-                       href="temario-avanzado-2027.pdf"
-                       data-doc="avanzado"
-                       download>
-                        Descargar ↓
-                    </a>
-
+                       href="temario-avanzado-2027.pdf" data-doc="avanzado"
+                       download>Descargar ↓</a>
                 </div>
-
             </article>
 
         </div>
@@ -1561,7 +1522,6 @@ footer a:hover {
     <div class="wrap">
 
         <p class="kicker">Calendario oficial</p>
-
         <h2>Cronograma <span data-year>2027</span></h2>
 
         <div class="registration-dates">
@@ -1594,7 +1554,6 @@ footer a:hover {
             <table>
 
                 <thead>
-
                     <tr>
                         <th scope="col">Fase</th>
                         <th scope="col">Fecha</th>
@@ -1602,7 +1561,6 @@ footer a:hover {
                         <th scope="col">Intermedio</th>
                         <th scope="col">Avanzado</th>
                     </tr>
-
                 </thead>
 
                 <tbody id="schedule">
@@ -1650,7 +1608,6 @@ footer a:hover {
         <div>
 
             <p class="kicker">Inscripción oficial</p>
-
             <h2>Participa en QCC <span data-year>2027</span></h2>
 
             <p>
@@ -1667,10 +1624,8 @@ footer a:hover {
             </p>
 
             <a class="light-link"
-               href="bases-2027.pdf"
-               data-doc="bases"
-               target="_blank"
-               rel="noopener">
+               href="bases-2027.pdf" data-doc="bases"
+               target="_blank" rel="noopener">
                 Leer las bases de participación
             </a>
 
@@ -1678,25 +1633,18 @@ footer a:hover {
 
         <div class="signup-box">
 
-            <span class="status"
-                  id="reg-status"
-                  role="status">
+            <span class="status" id="reg-status" role="status">
                 PRÓXIMAMENTE
             </span>
 
-            <h3 id="reg-title">
-                Apertura de inscripciones
-            </h3>
+            <h3 id="reg-title">Apertura de inscripciones</h3>
 
             <p id="reg-period">
-                Del 5 de diciembre de 2026
-                al 14 de enero de 2027.
+                Del 5 de diciembre de 2026 al 14 de enero de 2027.
             </p>
 
             <a class="btn btn-disabled"
-               id="reg-button"
-               aria-disabled="true"
-               tabindex="-1">
+               id="reg-button" aria-disabled="true" tabindex="-1">
                 Formulario próximamente
             </a>
 
@@ -1706,9 +1654,99 @@ footer a:hover {
 
 </section>
 
+<!-- PROBLEMAS PREPARATORIOS -->
+
+<section class="section soft" id="preparatorios">
+
+    <div class="wrap">
+
+        <p class="kicker">Materiales de preparación</p>
+
+        <h2>Problemas preparatorios</h2>
+
+        <p class="lead">
+            Los problemas preparatorios tienen como finalidad
+            familiarizar a los participantes con el estilo,
+            la estructura y el nivel de razonamiento de los
+            problemas de desarrollo de Quantum Core Cup.
+        </p>
+
+        <p class="lead">
+            Los problemas preparatorios se publicarán junto
+            con los resultados de la primera fase.
+        </p>
+
+        <div class="resource-grid" id="prep-list">
+
+            <article class="resource-card">
+                <h3>Básico</h3>
+                <p>Materiales pendientes de publicación.</p>
+            </article>
+
+            <article class="resource-card">
+                <h3>Intermedio</h3>
+                <p>Materiales pendientes de publicación.</p>
+            </article>
+
+            <article class="resource-card">
+                <h3>Avanzado</h3>
+                <p>Materiales pendientes de publicación.</p>
+            </article>
+
+        </div>
+
+        <p class="note">
+            Los problemas preparatorios son de carácter orientativo.
+            No constituyen una reproducción ni una anticipación exacta
+            de las preguntas de las evaluaciones oficiales.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- EXÁMENES Y SOLUCIONES -->
+
+<section class="section" id="examenes">
+
+    <div class="wrap">
+
+        <p class="kicker">Material académico oficial</p>
+
+        <h2>Exámenes y soluciones</h2>
+
+        <p class="lead">
+            Consulta los exámenes oficiales y sus respectivas
+            soluciones, organizados por categoría y fase
+            de Quantum Core Cup.
+        </p>
+
+        <div class="resource-grid" id="exam-list">
+
+            <article class="resource-card">
+                <h3>Básico</h3>
+                <p>Documentos pendientes de publicación.</p>
+            </article>
+
+            <article class="resource-card">
+                <h3>Intermedio</h3>
+                <p>Documentos pendientes de publicación.</p>
+            </article>
+
+            <article class="resource-card">
+                <h3>Avanzado</h3>
+                <p>Documentos pendientes de publicación.</p>
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
 <!-- RESULTADOS -->
 
-<section class="section" id="resultados">
+<section class="section soft" id="resultados">
 
     <div class="wrap">
 
@@ -1726,33 +1764,21 @@ footer a:hover {
         <div class="result-grid" id="result-list">
 
             <article class="result-card">
-
                 <span class="kicker">16 ene. 2027</span>
-
                 <h3>Primera fase</h3>
-
                 <p>Resultados pendientes de publicación.</p>
-
             </article>
 
             <article class="result-card">
-
                 <span class="kicker">6 feb. 2027</span>
-
                 <h3>Segunda fase</h3>
-
                 <p>Resultados pendientes de publicación.</p>
-
             </article>
 
             <article class="result-card">
-
                 <span class="kicker">6 mar. 2027</span>
-
                 <h3>Tercera fase</h3>
-
                 <p>Resultados pendientes de publicación.</p>
-
             </article>
 
         </div>
@@ -1771,92 +1797,81 @@ footer a:hover {
 
 <!-- PREGUNTAS FRECUENTES -->
 
-<section class="section soft" id="preguntas">
+<section class="section" id="preguntas">
 
     <div class="wrap">
 
         <p class="kicker">Información útil</p>
-
         <h2>Preguntas frecuentes</h2>
 
         <div class="faq">
 
             <details>
-
-                <summary>
-                    ¿La inscripción tiene algún costo?
-                </summary>
-
+                <summary>¿La inscripción tiene algún costo?</summary>
                 <p>
                     No. La participación en Quantum Core Cup
                     es completamente gratuita.
                 </p>
-
             </details>
 
             <details>
-
-                <summary>
-                    ¿Quiénes pueden participar?
-                </summary>
-
+                <summary>¿Quiénes pueden participar?</summary>
                 <p>
-                    Estudiantes que cumplan
-                    los requisitos de elegibilidad y cuenten
-                    con dominio suficiente del español.
+                    Estudiantes que cumplan los requisitos
+                    de elegibilidad y cuenten con dominio
+                    suficiente del español.
                 </p>
-
             </details>
 
             <details>
-
-                <summary>
-                    ¿En qué idioma serán las evaluaciones?
-                </summary>
-
+                <summary>¿En qué idioma serán las evaluaciones?</summary>
                 <p>
                     Todas las evaluaciones serán realizadas
                     íntegramente en español.
                 </p>
-
             </details>
 
             <details>
-
-                <summary>
-                    ¿Qué dispositivos necesito?
-                </summary>
-
+                <summary>¿Qué dispositivos necesito?</summary>
                 <p>
                     Una computadora con cámara web operativa,
                     un segundo dispositivo con cámara para
                     visualizar la pantalla y el área de trabajo,
                     y una conexión estable a Internet.
                 </p>
-
             </details>
 
             <details>
-
-                <summary>
-                    ¿Qué materiales están permitidos?
-                </summary>
-
+                <summary>¿Qué materiales están permitidos?</summary>
                 <p>
                     Calculadora científica no programable,
                     papel en blanco, lápiz, borrador y tajador.
                     La tabla periódica será proporcionada
                     junto con cada evaluación.
                 </p>
-
             </details>
 
             <details>
+                <summary>¿Cuándo se publicarán los problemas preparatorios?</summary>
+                <p>
+                    Los problemas preparatorios se publicarán
+                    junto con los resultados de la primera fase.
+                    Estarán organizados por categoría y podrán
+                    consultarse en la sección Preparatorios.
+                </p>
+            </details>
 
-                <summary>
-                    ¿Cómo puedo presentar una reclamación?
-                </summary>
+            <details>
+                <summary>¿Los preparatorios serán iguales a los exámenes?</summary>
+                <p>
+                    No necesariamente. Son materiales orientativos
+                    que permiten familiarizarse con el estilo
+                    de los problemas de desarrollo de la olimpiada.
+                </p>
+            </details>
 
+            <details>
+                <summary>¿Cómo puedo presentar una reclamación?</summary>
                 <p>
                     Mediante el correo oficial
                     <a href="mailto:quantumcore2025@gmail.com">
@@ -1866,7 +1881,6 @@ footer a:hover {
                     a la comunicación de los resultados,
                     según las disposiciones de las bases.
                 </p>
-
             </details>
 
         </div>
@@ -1889,13 +1903,11 @@ footer a:hover {
 
                 <img src="quantum-core.png"
                      alt="Logotipo de Quantum Core"
-                     width="100"
-                     height="100">
+                     width="100" height="100">
 
                 <div>
 
                     <small>ORGANIZADO POR</small>
-
                     <h3>Quantum Core</h3>
 
                     <p>
@@ -1904,8 +1916,7 @@ footer a:hover {
                     </p>
 
                     <a href="https://quantumcore-2025.github.io/"
-                       target="_blank"
-                       rel="noopener">
+                       target="_blank" rel="noopener">
                         Página institucional →
                     </a>
 
@@ -1922,6 +1933,8 @@ footer a:hover {
                 <a href="#documentos">Bases y temarios</a>
                 <a href="#cronograma">Cronograma</a>
                 <a href="#inscripcion">Inscripción</a>
+                <a href="#preparatorios">Problemas preparatorios</a>
+                <a href="#examenes">Exámenes y soluciones</a>
                 <a href="#resultados">Resultados</a>
                 <a href="#preguntas">Preguntas frecuentes</a>
 
@@ -1931,21 +1944,57 @@ footer a:hover {
 
                 <h3>Canales oficiales</h3>
 
-                <a href="https://www.instagram.com/quantumcore_2025/"
-                   target="_blank"
-                   rel="noopener">
-                    Instagram: @quantumcore_2025
-                </a>
+                <div class="social-links">
 
-                <a href="https://www.youtube.com/channel/UCrTZycLzpES6k3M2YcFCOWw"
-                   target="_blank"
-                   rel="noopener">
-                    YouTube: Quantum Core
-                </a>
+                    <a href="https://www.linkedin.com/company/quantum-core-peru/"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="LinkedIn" title="LinkedIn">
+                        <svg aria-hidden="true">
+                            <use href="#icon-linkedin"/>
+                        </svg>
+                    </a>
 
-                <a href="mailto:quantumcore2025@gmail.com">
-                    quantumcore2025@gmail.com
-                </a>
+                    <a href="https://www.instagram.com/quantumcore_2025/"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="Instagram" title="Instagram">
+                        <svg aria-hidden="true">
+                            <use href="#icon-instagram"/>
+                        </svg>
+                    </a>
+
+                    <a href="https://www.youtube.com/channel/UCrTZycLzpES6k3M2YcFCOWw"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="YouTube" title="YouTube">
+                        <svg aria-hidden="true">
+                            <use href="#icon-youtube"/>
+                        </svg>
+                    </a>
+
+                </div>
+
+                <h3>Contacto</h3>
+
+                <div class="footer-contact">
+
+                    <svg aria-hidden="true">
+                        <use href="#icon-mail"/>
+                    </svg>
+
+                    <a href="mailto:quantumcore2025@gmail.com">
+                        quantumcore2025@gmail.com
+                    </a>
+
+                </div>
+
+                <div class="footer-contact">
+
+                    <svg aria-hidden="true">
+                        <use href="#icon-location"/>
+                    </svg>
+
+                    <span>Lima, Perú</span>
+
+                </div>
 
             </div>
 
@@ -1962,9 +2011,9 @@ footer a:hover {
 
 </footer>
 
-<!-- CONFIGURACIÓN DE LA EDICIÓN -->
+<!-- CONFIGURACIÓN -->
 
-<script src="edicion.js"></script>
+<script src="edicion.js?v=4"></script>
 
 <script>
 
@@ -1980,31 +2029,86 @@ function cerrarMenu() {
 }
 
 menu.addEventListener("click", () => {
-
     const abierto = nav.classList.toggle("open");
-
-    menu.setAttribute(
-        "aria-expanded",
-        String(abierto)
-    );
-
+    menu.setAttribute("aria-expanded", String(abierto));
     menu.textContent = abierto ? "Cerrar" : "Menú";
-
 });
 
 nav.querySelectorAll("a").forEach(enlace => {
-
     enlace.addEventListener("click", cerrarMenu);
-
 });
 
 document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape") cerrarMenu();
+});
 
-    if (evento.key === "Escape") {
-        cerrarMenu();
+/* FUNCIONES GENERALES */
+
+function crearElemento(etiqueta, clase, texto) {
+    const elemento = document.createElement(etiqueta);
+    if (clase) elemento.className = clase;
+    if (texto !== undefined) elemento.textContent = texto;
+    return elemento;
+}
+
+function fechaLarga(valor) {
+
+    return new Intl.DateTimeFormat("es-PE", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "America/Lima"
+    }).format(new Date(valor));
+
+}
+
+function fechaCorta(valor) {
+
+    return new Intl.DateTimeFormat("es-PE", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "America/Lima"
+    }).format(new Date(valor + "T12:00:00-05:00"));
+
+}
+
+function crearDocumento(titulo, archivo, tipo = "document") {
+
+    const elemento = crearElemento(
+        archivo ? "a" : "div",
+        archivo ? "resource-link" : "resource-pending"
+    );
+
+    elemento.innerHTML = `
+        <svg aria-hidden="true">
+            <use href="#icon-${tipo === "solution" ? "solution" : "document"}"/>
+        </svg>
+    `;
+
+    elemento.appendChild(
+        crearElemento(
+            "span",
+            "",
+            archivo ? titulo + " ↗" : titulo
+        )
+    );
+
+    if (archivo) {
+        elemento.href = archivo;
+        elemento.target = "_blank";
+        elemento.rel = "noopener noreferrer";
     }
 
-});
+    return elemento;
+
+}
+
+const CATEGORIAS = [
+    { clave: "basico", nombre: "Básico" },
+    { clave: "intermedio", nombre: "Intermedio" },
+    { clave: "avanzado", nombre: "Avanzado" }
+];
 
 /* CONFIGURACIÓN DINÁMICA */
 
@@ -2013,58 +2117,24 @@ if (typeof EDICION !== "undefined") {
     document.title =
         `${EDICION.nombre} ${EDICION.anio} | Olimpiada de Química`;
 
-    document.querySelectorAll("[data-year]")
-        .forEach(elemento => {
-
-            elemento.textContent = EDICION.anio;
-
-        });
+    document.querySelectorAll("[data-year]").forEach(elemento => {
+        elemento.textContent = EDICION.anio;
+    });
 
     document.getElementById("edition-label").textContent =
-    EDICION.numero.toUpperCase();
+        EDICION.numero.toUpperCase();
 
-    document.querySelectorAll("[data-doc]")
-        .forEach(elemento => {
+    document.querySelectorAll("[data-doc]").forEach(elemento => {
 
-            const clave = elemento.dataset.doc;
+        const clave = elemento.dataset.doc;
 
-            if (EDICION.documentos?.[clave]) {
+        if (EDICION.documentos?.[clave]) {
+            elemento.href = EDICION.documentos[clave];
+        }
 
-                elemento.href = EDICION.documentos[clave];
+    });
 
-            }
-
-        });
-
-    /* FECHAS */
-
-    function fechaLarga(valor) {
-
-        return new Intl.DateTimeFormat("es-PE", {
-
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            timeZone: "America/Lima"
-
-        }).format(new Date(valor));
-
-    }
-
-    function fechaCorta(valor) {
-
-        return new Intl.DateTimeFormat("es-PE", {
-
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-            timeZone: "America/Lima"
-
-        }).format(
-            new Date(valor + "T12:00:00-05:00")
-        );
-
-    }
+    /* FECHAS DE INSCRIPCIÓN */
 
     document.getElementById("opening-date").textContent =
         fechaLarga(EDICION.apertura);
@@ -2087,10 +2157,9 @@ if (typeof EDICION !== "undefined") {
 
             const fila = document.createElement("tr");
 
-            const nombre = document.createElement("th");
+            const nombre = crearElemento("th", "", fase.nombre);
 
             nombre.scope = "row";
-            nombre.textContent = fase.nombre;
 
             fila.appendChild(nombre);
 
@@ -2101,11 +2170,9 @@ if (typeof EDICION !== "undefined") {
                 fase.avanzado
             ].forEach(valor => {
 
-                const celda = document.createElement("td");
-
-                celda.textContent = valor;
-
-                fila.appendChild(celda);
+                fila.appendChild(
+                    crearElemento("td", "", valor)
+                );
 
             });
 
@@ -2120,16 +2187,13 @@ if (typeof EDICION !== "undefined") {
     function actualizarInscripcion() {
 
         const ahora = Date.now();
-
         const apertura = Date.parse(EDICION.apertura);
         const cierre = Date.parse(EDICION.cierre);
 
         const estado = document.getElementById("reg-status");
         const titulo = document.getElementById("reg-title");
         const boton = document.getElementById("reg-button");
-
-        const portada =
-            document.getElementById("hero-registration");
+        const portada = document.getElementById("hero-registration");
 
         boton.removeAttribute("href");
         boton.setAttribute("aria-disabled", "true");
@@ -2139,11 +2203,8 @@ if (typeof EDICION !== "undefined") {
         if (ahora > cierre) {
 
             estado.textContent = "INSCRIPCIONES CERRADAS";
-
             titulo.textContent = "Periodo finalizado";
-
             boton.textContent = "Inscripción cerrada";
-
             portada.textContent = "Inscripciones cerradas";
 
         } else if (ahora < apertura) {
@@ -2166,41 +2227,237 @@ if (typeof EDICION !== "undefined") {
         } else if (!EDICION.inscripcionHabilitada) {
 
             estado.textContent = "PENDIENTE DE HABILITACIÓN";
-
             titulo.textContent = "Inscripción oficial";
-
             boton.textContent = "Formulario no disponible";
-
             portada.textContent = "Información de inscripción";
 
         } else {
 
             estado.textContent = "INSCRIPCIONES ABIERTAS";
-
             titulo.textContent = "Inscríbete ahora";
-
             boton.textContent = "Formulario oficial →";
-
             portada.textContent = "Inscríbete ahora";
 
             boton.href = EDICION.formulario;
             boton.target = "_blank";
-            boton.rel = "noopener";
+            boton.rel = "noopener noreferrer";
+            boton.className = "btn btn-primary";
 
             boton.removeAttribute("aria-disabled");
             boton.removeAttribute("tabindex");
-
-            boton.className = "btn btn-primary";
 
         }
 
     }
 
     actualizarInscripcion();
-
     setInterval(actualizarInscripcion, 30000);
 
-    /* RESULTADOS OFICIALES */
+    /* PROBLEMAS PREPARATORIOS POR CATEGORÍA */
+
+    const prepList = document.getElementById("prep-list");
+
+    prepList.replaceChildren();
+
+    CATEGORIAS.forEach((categoria, indice) => {
+
+        const tarjeta = crearElemento("article", "resource-card");
+
+        tarjeta.append(
+
+            crearElemento(
+                "span",
+                "kicker",
+                "Categoría 0" + (indice + 1)
+            ),
+
+            crearElemento("h3", "", categoria.nombre)
+
+        );
+
+        const datos =
+            EDICION.preparatorios?.[categoria.clave] || {};
+
+        const grupos = [
+
+            {
+                titulo: "Problemas preparatorios",
+                archivos: datos.problemas || [],
+                mensaje: "Próximamente",
+                tipo: "document"
+            },
+
+            {
+                titulo: "Soluciones",
+                archivos: datos.soluciones || [],
+                mensaje: "Pendientes de publicación",
+                tipo: "solution"
+            }
+
+        ];
+
+        grupos.forEach(grupo => {
+
+            const bloque =
+                crearElemento("div", "resource-group");
+
+            bloque.appendChild(
+                crearElemento("h4", "", grupo.titulo)
+            );
+
+            const publicados = grupo.archivos.filter(
+                documento => documento.archivo
+            );
+
+            if (publicados.length === 0) {
+
+                bloque.appendChild(
+                    crearDocumento(
+                        grupo.mensaje,
+                        "",
+                        grupo.tipo
+                    )
+                );
+
+            } else {
+
+                publicados.forEach(documento => {
+
+                    const item =
+                        crearElemento("div", "resource-item");
+
+                    item.appendChild(
+                        crearDocumento(
+                            documento.titulo || grupo.titulo,
+                            documento.archivo,
+                            grupo.tipo
+                        )
+                    );
+
+                    bloque.appendChild(item);
+
+                });
+
+            }
+
+            tarjeta.appendChild(bloque);
+
+        });
+
+        prepList.appendChild(tarjeta);
+
+    });
+
+    /* EXÁMENES Y SOLUCIONES POR CATEGORÍA */
+
+    const examList = document.getElementById("exam-list");
+
+    examList.replaceChildren();
+
+    CATEGORIAS.forEach((categoria, indice) => {
+
+        const tarjeta = crearElemento("article", "resource-card");
+
+        tarjeta.append(
+
+            crearElemento(
+                "span",
+                "kicker",
+                "Categoría 0" + (indice + 1)
+            ),
+
+            crearElemento("h3", "", categoria.nombre)
+
+        );
+
+        (EDICION.fases || []).forEach((fase, numeroFase) => {
+
+            if (
+                !fase[categoria.clave] ||
+                fase[categoria.clave] === "No aplica"
+            ) {
+                return;
+            }
+
+            const bloque =
+                crearElemento("div", "resource-group");
+
+            bloque.append(
+
+                crearElemento("h4", "", fase.nombre),
+
+                crearElemento(
+                    "span",
+                    "resource-date",
+                    fechaCorta(fase.fecha)
+                )
+
+            );
+
+            const registro = (EDICION.examenes || []).find(
+                documento =>
+                    documento.categoria === categoria.clave &&
+                    documento.fase === numeroFase + 1
+            ) || {};
+
+            const documentos = [
+
+                {
+                    titulo: "Examen oficial",
+                    archivo: registro.examen,
+                    tipo: "document"
+                },
+
+                {
+                    titulo: "Solución oficial",
+                    archivo: registro.solucion,
+                    tipo: "solution"
+                }
+
+            ];
+
+            if (registro.claves) {
+
+                documentos.push({
+
+                    titulo: "Claves oficiales",
+                    archivo: registro.claves,
+                    tipo: "solution"
+
+                });
+
+            }
+
+            documentos.forEach(documento => {
+
+                const item =
+                    crearElemento("div", "resource-item");
+
+                item.appendChild(
+
+                    crearDocumento(
+                        documento.archivo
+                            ? documento.titulo
+                            : documento.titulo + " · Pendiente",
+                        documento.archivo,
+                        documento.tipo
+                    )
+
+                );
+
+                bloque.appendChild(item);
+
+            });
+
+            tarjeta.appendChild(bloque);
+
+        });
+
+        examList.appendChild(tarjeta);
+
+    });
+
+    /* RESULTADOS POR FASE */
 
     if (Array.isArray(EDICION.fases)) {
 
@@ -2211,43 +2468,47 @@ if (typeof EDICION !== "undefined") {
 
         EDICION.fases.forEach((fase, indice) => {
 
-            const tarjeta = document.createElement("article");
+            const tarjeta =
+                crearElemento("article", "result-card");
 
-            tarjeta.className = "result-card";
+            tarjeta.append(
 
-            const fecha = document.createElement("span");
-            fecha.className = "kicker";
-            fecha.textContent = fechaCorta(fase.fecha);
+                crearElemento(
+                    "span",
+                    "kicker",
+                    fechaCorta(fase.fecha)
+                ),
 
-            const titulo = document.createElement("h3");
-            titulo.textContent = fase.nombre;
+                crearElemento("h3", "", fase.nombre)
 
-            tarjeta.append(fecha, titulo);
+            );
 
-            const publicados = (EDICION.resultados || [])
-                .filter(resultado => resultado.fase === indice + 1);
+            const publicados = (EDICION.resultados || []).filter(
+                resultado =>
+                    resultado.fase === indice + 1 &&
+                    resultado.archivo
+            );
 
             if (publicados.length === 0) {
 
-                const aviso = document.createElement("p");
-
-                aviso.textContent =
-                    "Resultados pendientes de publicación.";
-
-                tarjeta.appendChild(aviso);
+                tarjeta.appendChild(
+                    crearElemento(
+                        "p",
+                        "",
+                        "Resultados pendientes de publicación."
+                    )
+                );
 
             } else {
 
                 publicados.forEach(resultado => {
 
-                    const enlace = document.createElement("a");
-
-                    enlace.textContent = resultado.titulo;
-                    enlace.href = resultado.archivo;
-                    enlace.target = "_blank";
-                    enlace.rel = "noopener";
-
-                    tarjeta.appendChild(enlace);
+                    tarjeta.appendChild(
+                        crearDocumento(
+                            resultado.titulo,
+                            resultado.archivo
+                        )
+                    );
 
                 });
 
