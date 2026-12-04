@@ -55,7 +55,7 @@ const EDICION = {
 
     },
 
-    // CRONOGRAMA
+    // CRONOGRAMA OFICIAL
 
     fases: [
 
@@ -86,28 +86,16 @@ const EDICION = {
     ],
 
     // PROBLEMAS PREPARATORIOS
+    // Exclusivos de Avanzado - Tercera fase.
     // Publicación junto con los resultados de la primera fase.
-    // Las soluciones se incorporarán independientemente.
+    // Soluciones sin fecha de publicación establecida.
 
     preparatorios: {
-
-        basico: {
-
-            problemas: [],
-            soluciones: []
-
-        },
-
-        intermedio: {
-
-            problemas: [],
-            soluciones: []
-
-        },
 
         avanzado: {
 
             problemas: [],
+
             soluciones: []
 
         }
@@ -115,7 +103,8 @@ const EDICION = {
     },
 
     // EXÁMENES Y SOLUCIONES OFICIALES
-    // Los campos vacíos permanecen pendientes de publicación.
+    // Los campos vacíos permanecen pendientes.
+    // Las claves son opcionales.
 
     examenes: [
 
