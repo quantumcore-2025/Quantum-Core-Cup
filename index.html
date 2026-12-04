@@ -2277,7 +2277,9 @@ if (typeof EDICION !== "undefined") {
 
     prepList.replaceChildren();
 
-    CATEGORIAS.forEach((categoria, indice) => {
+    CATEGORIAS.filter(categoria =>
+    categoria.clave === "avanzado"
+).forEach(categoria => {
 
         const tarjeta = crearElemento("article", "resource-card");
 
