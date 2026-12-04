@@ -28,7 +28,7 @@ Primera edición de una competencia académica gratuita, virtual y en español, 
 
 ## Problemas preparatorios
 
-Los problemas preparatorios están destinados exclusivamente a orientar la preparación de los participantes de la categoría Avanzado para la tercera fase.
+Los problemas preparatorios están destinados exclusivamente a orientar la preparación de los participantes de la categoría Avanzado para la segunda y la tercera fase.
 
 Se publicarán junto con los resultados de la primera fase.
 
