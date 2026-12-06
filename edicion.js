@@ -1,7 +1,9 @@
 
 /*
+=====================================
 QUANTUM CORE CUP
 CONFIGURACIÓN DE LA EDICIÓN 2027
+=====================================
 */
 
 const EDICION = {
@@ -18,7 +20,11 @@ const EDICION = {
     apertura: "2026-12-05T00:00:00-05:00",
     cierre: "2027-01-14T23:59:59-05:00",
 
-    formulario: "https://docs.google.com/forms/d/e/1FAIpQLSfYka3xai2PgMP_jlpDImVLekRKvV-hT2petFAtLpbiR0ayfg/viewform",
+    formulario: "https://docs.google.com/forms/d/e/1FAIpQLScnMIM09l9XoHSWQnir-Ic3WbFQXNyaxqlCnRXhKEyez1GdCg/viewform",
+
+    // CÓDIGO QR DEL FORMULARIO DE INSCRIPCIÓN
+
+    qr: "qr-inscripcion.png",
 
     // DOCUMENTOS OFICIALES
 
