@@ -1063,7 +1063,143 @@ footer .official-channels a:focus-visible {
     html { scroll-behavior: auto; }
     * { transition: none !important; }
 }
+/* =====================================
+   CUENTA REGRESIVA — QUANTUM CORE CUP
+===================================== */
 
+.countdown-section {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 0;
+    color: white;
+    text-align: center;
+    background: linear-gradient(120deg, #062442, #082E58);
+    border-bottom: 4px solid #F2BA21;
+}
+
+.countdown-section::before,
+.countdown-section::after {
+    content: "";
+    position: absolute;
+    border: 2px solid rgba(242,186,33,.16);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.countdown-section::before {
+    width: 300px;
+    height: 300px;
+    top: -190px;
+    left: -100px;
+}
+
+.countdown-section::after {
+    width: 380px;
+    height: 380px;
+    right: -180px;
+    bottom: -260px;
+}
+
+.countdown-content {
+    position: relative;
+    z-index: 1;
+}
+
+.countdown-kicker {
+    margin-bottom: 12px;
+    color: #F2BA21;
+    font-family: "Montserrat", sans-serif;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.countdown-title {
+    margin-bottom: 12px;
+    color: white;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+.countdown-description {
+    margin: 0 auto 30px;
+    max-width: 650px;
+    color: #D5E4F0;
+    font-size: .98rem;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 130px));
+    justify-content: center;
+    gap: 16px;
+    margin: 0 auto 25px;
+}
+
+.countdown-unit {
+    padding: 20px 10px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 12px;
+    backdrop-filter: blur(5px);
+}
+
+.countdown-number {
+    display: block;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+    display: block;
+    margin-top: 8px;
+    color: #F2BA21;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.countdown-date {
+    margin: 0;
+    color: #D5E4F0;
+    font-size: .88rem;
+}
+
+.countdown-finished {
+    margin: 20px auto 0;
+    padding: 18px;
+    max-width: 600px;
+    color: #062442;
+    background: #F2BA21;
+    border-radius: 10px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+@media (max-width: 600px) {
+    .countdown-section {
+        padding: 48px 0;
+    }
+
+    .countdown-grid {
+        grid-template-columns: repeat(2, minmax(0, 115px));
+        gap: 12px;
+    }
+
+    .countdown-unit {
+        padding: 17px 8px;
+    }
+
+    .countdown-number {
+        font-size: 2.3rem;
+    }
+}
 </style>
 </head>
 
@@ -1254,7 +1390,65 @@ footer .official-channels a:focus-visible {
 
     </div>
 </section>
+<!-- CUENTA REGRESIVA QCC 2027 -->
 
+<section class="countdown-section" id="cuenta-regresiva">
+    <div class="wrap countdown-content">
+
+        <p class="countdown-kicker">
+            Quantum Core Cup · Primera edición
+        </p>
+
+        <h2 class="countdown-title">
+            ¡La cuenta regresiva ha comenzado!
+        </h2>
+
+        <p class="countdown-description">
+            Cada vez falta menos para el inicio de la primera fase
+            de Quantum Core Cup 2027.
+        </p>
+
+        <div class="countdown-grid"
+             id="countdown"
+             aria-label="Tiempo restante para el inicio de la primera fase">
+
+            <div class="countdown-unit">
+                <span class="countdown-number" id="countdown-days">000</span>
+                <span class="countdown-label">Días</span>
+            </div>
+
+            <div class="countdown-unit">
+                <span class="countdown-number" id="countdown-hours">00</span>
+                <span class="countdown-label">Horas</span>
+            </div>
+
+            <div class="countdown-unit">
+                <span class="countdown-number" id="countdown-minutes">00</span>
+                <span class="countdown-label">Minutos</span>
+            </div>
+
+            <div class="countdown-unit">
+                <span class="countdown-number" id="countdown-seconds">00</span>
+                <span class="countdown-label">Segundos</span>
+            </div>
+
+        </div>
+
+        <p class="countdown-date">
+            16 de enero de 2027 · 8:00 a. m. · Hora de Perú (UTC−5)
+        </p>
+
+        <div class="countdown-finished"
+             id="countdown-finished"
+             role="status"
+             hidden>
+            ¡La primera fase de Quantum Core Cup 2027 ha comenzado!
+        </div>
+
+    </div>
+</section>
+
+<!-- FIN DE CUENTA REGRESIVA -->
 <!-- SOBRE LA OLIMPIADA -->
 
 <section class="section" id="competencia">
@@ -2839,7 +3033,74 @@ if (typeof EDICION !== "undefined") {
     }
 
 }
+/* =====================================
+   CUENTA REGRESIVA — QCC 2027
+===================================== */
 
+(function iniciarCuentaRegresiva() {
+
+    // 16 de enero de 2027, 8:00 a. m. en Perú (UTC-5).
+    // Se utiliza UTC para que funcione correctamente
+    // independientemente de la zona horaria del visitante.
+    const fechaInicio = Date.UTC(2027, 0, 16, 13, 0, 0);
+
+    const dias = document.getElementById("countdown-days");
+    const horas = document.getElementById("countdown-hours");
+    const minutos = document.getElementById("countdown-minutes");
+    const segundos = document.getElementById("countdown-seconds");
+
+    const contador = document.getElementById("countdown");
+    const mensajeFinal = document.getElementById("countdown-finished");
+
+    if (
+        !dias ||
+        !horas ||
+        !minutos ||
+        !segundos ||
+        !contador ||
+        !mensajeFinal
+    ) {
+        return;
+    }
+
+    function actualizarCuentaRegresiva() {
+
+        const ahora = Date.now();
+        const diferencia = fechaInicio - ahora;
+
+        if (diferencia <= 0) {
+
+            dias.textContent = "000";
+            horas.textContent = "00";
+            minutos.textContent = "00";
+            segundos.textContent = "00";
+
+            contador.hidden = true;
+            mensajeFinal.hidden = false;
+
+            clearInterval(intervalo);
+
+            return;
+        }
+
+        const totalSegundos = Math.floor(diferencia / 1000);
+
+        const cantidadDias = Math.floor(totalSegundos / 86400);
+        const cantidadHoras = Math.floor((totalSegundos % 86400) / 3600);
+        const cantidadMinutos = Math.floor((totalSegundos % 3600) / 60);
+        const cantidadSegundos = totalSegundos % 60;
+
+        dias.textContent = String(cantidadDias).padStart(3, "0");
+        horas.textContent = String(cantidadHoras).padStart(2, "0");
+        minutos.textContent = String(cantidadMinutos).padStart(2, "0");
+        segundos.textContent = String(cantidadSegundos).padStart(2, "0");
+    }
+
+    actualizarCuentaRegresiva();
+
+    const intervalo = setInterval(actualizarCuentaRegresiva, 1000);
+
+})();
 </script>
 
 </body>
