@@ -980,313 +980,712 @@
 
     }
 
-    /* =========================================
-       ORIENTADOR DE CATEGORÍAS
-    ========================================= */
+   /* =========================================
+   ORIENTADOR DE CATEGORÍAS
+   QCC 2027 — CON EXCEPCIONES
+========================================= */
 
-    if ($("#origen")) {
+if ($("#origen")) {
 
-        const origen = $("#origen");
+    const origen = $("#origen");
 
-        const datos = $("#datos");
+    const datos = $("#datos");
 
-        const salida = $("#sugerencia");
+    const salida = $("#sugerencia");
 
-        origen.addEventListener("change", () => {
+    // PREGUNTA SOBRE EXPERIENCIA PREVIA
 
-            datos.innerHTML = "";
+    const preguntaExperiencia = `
 
-            salida.textContent = "";
+        <label id="experiencia-bloque">
 
-            if (origen.value === "pe") {
+            ¿Has participado anteriormente en alguna
+            olimpiada de química?
 
-                datos.innerHTML = `
+            <select id="experiencia">
 
-                    <label>
+                <option value="">
 
-                        Grado escolar durante 2026
+                    Selecciona una respuesta
 
-                        <select id="grado">
+                </option>
 
-                            <option value="">
-                                Selecciona tu grado
-                            </option>
+                <option value="si">
 
-                            <option value="1">
-                                6.º de primaria
-                            </option>
+                    Sí, tengo experiencia previa
 
-                            <option value="2">
-                                1.º de secundaria
-                            </option>
+                </option>
 
-                            <option value="3">
-                                2.º de secundaria
-                            </option>
+                <option value="no">
 
-                            <option value="4">
-                                3.º de secundaria
-                            </option>
+                    No, esta sería mi primera participación
 
-                            <option value="5">
-                                4.º de secundaria
-                            </option>
+                </option>
 
-                            <option value="6">
-                                5.º de secundaria
-                            </option>
+            </select>
 
-                        </select>
+        </label>
 
-                    </label>
+    `;
 
-                    <label id="opq" hidden>
+    // SELECCIÓN DE PROCEDENCIA
 
-                        <span></span>
+    origen.addEventListener("change", () => {
 
-                        <select id="previa">
+        datos.innerHTML = "";
 
-                            <option value="">
-                                Selecciona una respuesta
-                            </option>
+        salida.innerHTML = "";
 
-                            <option value="si">Sí</option>
+        // ESTUDIANTES PERUANOS
 
-                            <option value="no">No</option>
+        if (origen.value === "pe") {
 
-                        </select>
+            datos.innerHTML = `
 
-                    </label>
+                <label>
 
-                `;
+                    Grado escolar durante el año 2026
+
+                    <select id="grado">
+
+                        <option value="">
+
+                            Selecciona tu grado
+
+                        </option>
+
+                        <option value="1">
+
+                            6.º de primaria
+
+                        </option>
+
+                        <option value="2">
+
+                            1.º de secundaria
+
+                        </option>
+
+                        <option value="3">
+
+                            2.º de secundaria
+
+                        </option>
+
+                        <option value="4">
+
+                            3.º de secundaria
+
+                        </option>
+
+                        <option value="5">
+
+                            4.º de secundaria
+
+                        </option>
+
+                        <option value="6">
+
+                            5.º de secundaria
+
+                        </option>
+
+                    </select>
+
+                </label>
+
+                <label id="opq" hidden>
+
+                    <span></span>
+
+                    <select id="previa">
+
+                        <option value="">
+
+                            Selecciona una respuesta
+
+                        </option>
+
+                        <option value="si">
+
+                            Sí
+
+                        </option>
+
+                        <option value="no">
+
+                            No
+
+                        </option>
+
+                    </select>
+
+                </label>
+
+                ${preguntaExperiencia}
+
+            `;
+
+        }
+
+        // ESTUDIANTES NO PERUANOS
+
+        if (origen.value === "int") {
+
+            datos.innerHTML = `
+
+                <label>
+
+                    Edad al 1 de enero de 2027
+
+                    <input type="number"
+                           id="edad"
+                           min="0"
+                           max="100"
+                           placeholder="Ingresa tu edad">
+
+                </label>
+
+                <label>
+
+                    ¿Has participado anteriormente en
+                    olimpiadas internacionales de química?
+
+                    <select id="previa">
+
+                        <option value="">
+
+                            Selecciona una respuesta
+
+                        </option>
+
+                        <option value="si">
+
+                            Sí
+
+                        </option>
+
+                        <option value="no">
+
+                            No
+
+                        </option>
+
+                    </select>
+
+                </label>
+
+                ${preguntaExperiencia}
+
+            `;
+
+        }
+
+    });
+
+    // EVALUACIÓN DE RESPUESTAS
+
+    datos.addEventListener("input", event => {
+
+        salida.innerHTML = "";
+
+        const lista = [];
+
+        const experiencia = $("#experiencia");
+
+        const previa = $("#previa");
+
+        const bloqueExperiencia =
+
+            $("#experiencia-bloque");
+
+        if (!experiencia || !previa) return;
+
+        // REQUISITOS PARA PERUANOS
+
+        if (origen.value === "pe") {
+
+            const grado = Number($("#grado").value);
+
+            if (event.target.id === "grado") {
+
+                previa.value = "";
+
+                experiencia.value = "";
 
             }
 
-            if (origen.value === "int") {
+            $("#opq").hidden = grado < 4;
 
-                datos.innerHTML = `
+            $("#opq span").textContent =
 
-                    <label>
+                "¿Has clasificado alguna vez a la " +
 
-                        Edad al 1 de enero de 2027
+                "segunda fase de la OPQ en el Nivel " +
 
-                        <input type="number"
-                               id="edad"
-                               min="0"
-                               max="100"
-                               placeholder="Ingresa tu edad">
+                (
+                    grado === 4
+                    ? "Básico"
+                    : "Intermedio"
+                ) +
 
-                    </label>
+                "?";
 
-                    <label>
+            if (!grado) return;
 
-                        ¿Has participado anteriormente en
-                        olimpiadas internacionales de química?
-
-                        <select id="previa">
-
-                            <option value="">
-                                Selecciona una respuesta
-                            </option>
-
-                            <option value="si">Sí</option>
-
-                            <option value="no">No</option>
-
-                        </select>
-
-                    </label>
-
-                `;
-
-            }
-
-        });
-
-        datos.addEventListener("input", event => {
-
-            salida.textContent = "";
-
-            const lista = [];
-
-            if (origen.value === "pe") {
-
-                const grado = Number($("#grado").value);
-
-                const previa = $("#previa");
-
-                if (event.target.id === "grado") {
-
-                    previa.value = "";
-
-                }
-
-                $("#opq").hidden = grado < 4;
-
-                $("#opq span").textContent =
-
-                    "¿Has clasificado alguna vez a la " +
-
-                    "segunda fase de la OPQ en el Nivel " +
-
-                    (
-                        grado === 4
-                        ? "Básico"
-                        : "Intermedio"
-                    ) +
-
-                    "?";
-
-                if (!grado) return;
-
-                if (grado >= 4 && !previa.value) {
-
-                    return;
-
-                }
-
-                if (grado <= 4) {
-
-                    lista.push("basico");
-
-                }
-
-                if (
-
-                    grado === 4 &&
-
-                    previa.value === "si"
-
-                ) {
-
-                    lista.push("intermedio");
-
-                }
-
-                if (grado === 5 || grado === 6) {
-
-                    lista.push(
-
-                        previa.value === "si"
-
-                        ? "avanzado"
-
-                        : "intermedio"
-
-                    );
-
-                }
-
-            }
-
-            if (origen.value === "int") {
-
-                const edad = $("#edad").valueAsNumber;
-
-                const previa = $("#previa").value;
-
-                if (
-
-                    !Number.isInteger(edad) ||
-
-                    edad < 0 ||
-
-                    !previa
-
-                ) return;
-
-                if (
-
-                    edad >= 11 &&
-
-                    edad <= 14 &&
-
-                    previa === "no"
-
-                ) {
-
-                    lista.push("basico");
-
-                }
-
-                if (
-
-                    edad >= 14 &&
-
-                    edad <= 17 &&
-
-                    previa === "no"
-
-                ) {
-
-                    lista.push("intermedio");
-
-                }
-
-                if (edad >= 16 && edad <= 19) {
-
-                    lista.push("avanzado");
-
-                }
-
-            }
-
-            if (!lista.length) {
-
-                salida.textContent =
-
-                    "No encontramos una categoría compatible. " +
-
-                    "Consulta las bases oficiales o comunícate " +
-
-                    "con el comité organizador.";
+            if (grado >= 4 && !previa.value) {
 
                 return;
 
             }
 
-            salida.appendChild(
+            // Si clasificó a la OPQ,
+            // necesariamente tiene experiencia previa.
 
-                crearElemento(
+            if (grado >= 4 && previa.value === "si") {
 
-                    "p",
+                experiencia.value = "si";
 
-                    "",
+                bloqueExperiencia.hidden = true;
 
-                    "Categorías disponibles según tus respuestas"
+            } else {
 
-                )
+                if (bloqueExperiencia.hidden) {
 
-            );
+                    experiencia.value = "";
 
-            lista.forEach(clave => {
+                }
 
-                const enlace = crearElemento(
+                bloqueExperiencia.hidden = false;
 
-                    "a",
+            }
 
-                    "btn btn-primary",
+            // BÁSICO
 
-                    niveles[clave] + " · Ver horario →"
+            if (grado <= 4) {
+
+                lista.push("basico");
+
+            }
+
+            // INTERMEDIO VOLUNTARIO
+
+            if (
+
+                grado === 4 &&
+
+                previa.value === "si"
+
+            ) {
+
+                lista.push("intermedio");
+
+            }
+
+            // CUARTO Y QUINTO DE SECUNDARIA
+
+            if (grado === 5 || grado === 6) {
+
+                lista.push(
+
+                    previa.value === "si"
+
+                    ? "avanzado"
+
+                    : "intermedio"
 
                 );
 
-                enlace.href =
+            }
 
-                    "cronograma.html?nivel=" +
+        }
 
-                    clave +
+        // REQUISITOS PARA NO PERUANOS
 
-                    "#calendario";
+        if (origen.value === "int") {
 
-                salida.appendChild(enlace);
+            const edad = $("#edad").valueAsNumber;
 
-            });
+            if (
+
+                !Number.isInteger(edad) ||
+
+                edad < 0 ||
+
+                !previa.value
+
+            ) return;
+
+            // Si participó internacionalmente,
+            // ya cuenta con experiencia previa.
+
+            if (previa.value === "si") {
+
+                experiencia.value = "si";
+
+                bloqueExperiencia.hidden = true;
+
+            } else {
+
+                if (bloqueExperiencia.hidden) {
+
+                    experiencia.value = "";
+
+                }
+
+                bloqueExperiencia.hidden = false;
+
+            }
+
+            // BÁSICO
+
+            if (
+
+                edad >= 11 &&
+
+                edad <= 14 &&
+
+                previa.value === "no"
+
+            ) {
+
+                lista.push("basico");
+
+            }
+
+            // INTERMEDIO
+
+            if (
+
+                edad >= 14 &&
+
+                edad <= 17 &&
+
+                previa.value === "no"
+
+            ) {
+
+                lista.push("intermedio");
+
+            }
+
+            // AVANZADO
+
+            if (
+
+                edad >= 16 &&
+
+                edad <= 19
+
+            ) {
+
+                lista.push("avanzado");
+
+            }
+
+        }
+
+        if (!experiencia.value) return;
+
+        // SIN CATEGORÍA COMPATIBLE
+
+        if (!lista.length) {
+
+            salida.innerHTML = `
+
+                <div class="exception-box">
+
+                    <h3>
+
+                        Consulta con el Comité Organizador
+
+                    </h3>
+
+                    <p>
+
+                        Según tus respuestas, no encontramos
+                        una categoría que cumpla directamente
+                        con los requisitos establecidos.
+
+                    </p>
+
+                    <p>
+
+                        Puedes comunicarte con el Comité
+                        Organizador para solicitar la
+                        evaluación de tu situación particular.
+
+                    </p>
+
+                    <a href="mailto:${E.enlaces.correo}?subject=Consulta%20de%20elegibilidad%20QCC%202027"
+                       class="btn btn-primary">
+
+                        Consultar mi situación ↗
+
+                    </a>
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+        // RESULTADO PRINCIPAL
+
+        const resultado = document.createElement("div");
+
+        resultado.className = "category-result";
+
+        resultado.innerHTML = `
+
+            <p class="result-label">
+
+                RESULTADO DEL ORIENTADOR
+
+            </p>
+
+            <h3>
+
+                ${
+                    lista.length === 1
+
+                    ? "Tu categoría correspondiente"
+
+                    : "Tus categorías disponibles"
+                }
+
+            </h3>
+
+            <p>
+
+                Según la información proporcionada,
+                puedes participar en:
+
+            </p>
+
+        `;
+
+        lista.forEach(clave => {
+
+            const categoria = document.createElement("div");
+
+            categoria.className =
+
+                "recommended-category " + clave;
+
+            categoria.innerHTML = `
+
+                <h2>
+
+                    ${niveles[clave]}
+
+                </h2>
+
+                <div class="document-actions">
+
+                    <a href="cronograma.html?nivel=${clave}#calendario"
+                       class="btn btn-green">
+
+                        Ver horario →
+
+                    </a>
+
+                    <a href="${E.documentos[clave]}"
+                       target="_blank"
+                       rel="noopener"
+                       class="btn btn-light">
+
+                        Consultar temario ↗
+
+                    </a>
+
+                </div>
+
+            `;
+
+            resultado.appendChild(categoria);
 
         });
 
-    }
+        salida.appendChild(resultado);
 
+        // =====================================
+        // EXCEPCIONES POR FALTA DE EXPERIENCIA
+        // =====================================
+
+        if (experiencia.value === "no") {
+
+            const inferiores = {
+
+                avanzado: "intermedio",
+
+                intermedio: "basico"
+
+            };
+
+            const disponibles = [];
+
+            lista.forEach(clave => {
+
+                const inferior = inferiores[clave];
+
+                if (
+
+                    inferior &&
+
+                    !lista.includes(inferior) &&
+
+                    !disponibles.includes(inferior)
+
+                ) {
+
+                    disponibles.push(inferior);
+
+                }
+
+            });
+
+            disponibles.forEach(inferior => {
+
+                const superior =
+
+                    inferior === "basico"
+
+                    ? "intermedio"
+
+                    : "avanzado";
+
+                const asunto = encodeURIComponent(
+
+                    "Solicitud de cambio de categoría — QCC 2027"
+
+                );
+
+                const cuerpo = encodeURIComponent(
+
+                    "Estimado Comité Organizador de Quantum Core Cup:\\n\\n" +
+
+                    "Me dirijo a ustedes para solicitar la evaluación " +
+
+                    "de un cambio de categoría, debido a que esta " +
+
+                    "sería mi primera participación en una " +
+
+                    "olimpiada de química.\\n\\n" +
+
+                    "Nombre completo: \\n" +
+
+                    "País: \\n" +
+
+                    "Categoría correspondiente: " +
+
+                    niveles[superior] +
+
+                    "\\nCategoría solicitada: " +
+
+                    niveles[inferior] +
+
+                    "\\nMotivo de la solicitud: \\n\\n" +
+
+                    "Agradezco su atención y quedo pendiente " +
+
+                    "de su respuesta.\\n\\n" +
+
+                    "Saludos cordiales."
+
+                ).replaceAll("%5Cn", "%0A");
+
+                const excepcion =
+
+                    document.createElement("div");
+
+                excepcion.className = "exception-box";
+
+                excepcion.innerHTML = `
+
+                    <span class="exception-label">
+
+                        SOLICITUD ESPECIAL
+
+                    </span>
+
+                    <h3>
+
+                        ¿Es tu primera olimpiada de química?
+
+                    </h3>
+
+                    <p>
+
+                        Debido a que no cuentas con experiencia
+                        previa en olimpiadas de química, puedes
+                        solicitar excepcionalmente tu participación
+                        en una categoría inferior.
+
+                    </p>
+
+                    <div class="category-transition">
+
+                        <span>
+
+                            ${niveles[superior]}
+
+                        </span>
+
+                        <strong>→</strong>
+
+                        <span>
+
+                            ${niveles[inferior]}
+
+                        </span>
+
+                    </div>
+
+                    <p>
+
+                        La solicitud será evaluada por el
+                        Comité Organizador. El cambio de
+                        categoría no es automático.
+
+                    </p>
+
+                    <a href="mailto:${E.enlaces.correo}?subject=${asunto}&body=${cuerpo}"
+                       class="btn btn-primary">
+
+                        Solicitar cambio de categoría ↗
+
+                    </a>
+
+                `;
+
+                salida.appendChild(excepcion);
+
+            });
+
+        }
+
+        // INFORMACIÓN FINAL
+
+        const aviso = document.createElement("p");
+
+        aviso.className = "orientation-notice";
+
+        aviso.textContent =
+
+            "Las categorías indicadas son orientativas. " +
+
+            "Toda excepción deberá contar con la aprobación " +
+
+            "del Comité Organizador.";
+
+        salida.appendChild(aviso);
+
+    });
+
+}
     /* =========================================
        CRONOGRAMA OFICIAL
     ========================================= */
