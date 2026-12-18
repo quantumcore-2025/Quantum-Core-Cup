@@ -3071,3 +3071,352 @@ details p {
     }
 
 }
+/* =========================================
+   ORIENTADOR INTERACTIVO QCC 2027
+   RESULTADOS Y EXCEPCIONES
+========================================= */
+
+#sugerencia:not(:empty) {
+
+    background: transparent;
+
+    border: none;
+
+    padding: 0;
+
+    margin-top: 25px;
+
+}
+
+.category-result {
+
+    background: linear-gradient(
+        135deg,
+        #E5F9F1,
+        #F5FFFB
+    );
+
+    border: 1px solid #A7E8D1;
+
+    border-left: 5px solid #008D73;
+
+    border-radius: 20px;
+
+    padding: 28px;
+
+    animation: appear .4s ease-out;
+
+}
+
+.result-label {
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: .75rem;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: #006B57;
+
+}
+
+.category-result h3 {
+
+    color: #082E58;
+
+    font-size: 1.35rem;
+
+    margin-bottom: 12px;
+
+}
+
+.recommended-category {
+
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 24px;
+
+    margin-top: 18px;
+
+    box-shadow: 0 6px 22px rgba(8,46,88,.06);
+
+    transition: transform .3s;
+
+}
+
+.recommended-category:hover {
+
+    transform: translateY(-4px);
+
+}
+
+.recommended-category.basico {
+
+    border-top: 4px solid #008D73;
+
+}
+
+.recommended-category.intermedio {
+
+    border-top: 4px solid #2563EB;
+
+}
+
+.recommended-category.avanzado {
+
+    border-top: 4px solid #FFCB05;
+
+}
+
+.recommended-category h2 {
+
+    font-size: 1.7rem;
+
+    margin-bottom: 12px;
+
+}
+
+.recommended-category.basico h2 {
+
+    color: #006B57;
+
+}
+
+.recommended-category.intermedio h2 {
+
+    color: #174FA5;
+
+}
+
+.recommended-category.avanzado h2 {
+
+    color: #916800;
+
+}
+
+/* =========================================
+   SOLICITUDES EXCEPCIONALES
+========================================= */
+
+.exception-box {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #FFF6D8,
+        #FFFCF2
+    );
+
+    border: 1px solid #F2D27A;
+
+    border-left: 5px solid #FFBE00;
+
+    border-radius: 20px;
+
+    padding: 28px;
+
+    margin-top: 24px;
+
+    animation: appear .5s ease-out;
+
+}
+
+.exception-label {
+
+    display: inline-block;
+
+    background: #FFE69A;
+
+    color: #745000;
+
+    padding: 7px 15px;
+
+    border-radius: 25px;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: .72rem;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 18px;
+
+}
+
+.exception-box h3 {
+
+    color: #082E58;
+
+    font-size: 1.35rem;
+
+    margin-bottom: 14px;
+
+}
+
+.exception-box p {
+
+    color: #514A37;
+
+    font-weight: 400;
+
+    line-height: 1.75;
+
+}
+
+/* TRANSICIÓN ENTRE CATEGORÍAS */
+
+.category-transition {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    margin: 25px 0;
+
+}
+
+.category-transition span {
+
+    background: white;
+
+    border: 1px solid #F0D78B;
+
+    border-radius: 15px;
+
+    padding: 15px 26px;
+
+    box-shadow: 0 5px 15px rgba(8,46,88,.06);
+
+    color: #082E58;
+
+    font-family: "Montserrat", sans-serif;
+
+    font-weight: 800;
+
+    font-size: 1.1rem;
+
+}
+
+.category-transition span:last-child {
+
+    background: #082E58;
+
+    color: white;
+
+    border-color: #082E58;
+
+}
+
+.category-transition strong {
+
+    color: #A67500;
+
+    font-size: 1.8rem;
+
+    animation: arrowMovement 1.8s ease-in-out infinite;
+
+}
+
+@keyframes arrowMovement {
+
+    0%, 100% {
+
+        transform: translateX(0);
+
+    }
+
+    50% {
+
+        transform: translateX(5px);
+
+    }
+
+}
+
+.orientation-notice {
+
+    margin-top: 20px;
+
+    color: #60758C;
+
+    font-size: .9rem;
+
+    font-weight: 400;
+
+    line-height: 1.6;
+
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .category-result,
+    .exception-box {
+
+        padding: 20px;
+
+    }
+
+    .recommended-category {
+
+        padding: 18px;
+
+    }
+
+    .category-transition {
+
+        gap: 10px;
+
+    }
+
+    .category-transition span {
+
+        padding: 12px 14px;
+
+        font-size: .9rem;
+
+    }
+
+    .category-transition strong {
+
+        font-size: 1.3rem;
+
+    }
+
+    #sugerencia .btn {
+
+        width: 100%;
+
+        margin-right: 0;
+
+        font-size: .85rem;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .category-transition strong {
+
+        animation: none;
+
+    }
+
+}
