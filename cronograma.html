@@ -1,1 +1,295 @@
 
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#061832">
+
+    <meta name="description"
+          content="Consulta el cronograma oficial de Quantum Core Cup 2027, las fechas de inscripción y los horarios de evaluación.">
+
+    <title>Cronograma | Quantum Core Cup 2027</title>
+
+    <link rel="icon"
+          href="qcc-color.png"
+          type="image/png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos.css?v=30">
+
+</head>
+
+<body data-page="cronograma">
+
+    <header id="header"></header>
+
+    <main>
+
+        <!-- PORTADA -->
+
+        <section class="page-banner">
+
+            <div class="container">
+
+                <p class="eyebrow">
+
+                    FECHAS IMPORTANTES
+
+                </p>
+
+                <h1>
+
+                    Cronograma
+                    <span class="gold-text">2027</span>
+
+                </h1>
+
+                <p>
+
+                    Organiza tu preparación y mantente al tanto
+                    de cada etapa de Quantum Core Cup.
+
+                </p>
+
+                <br>
+
+                <a href="#calendario"
+                   class="btn btn-primary">
+
+                    Personalizar mi calendario →
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <section class="page-content">
+
+            <div class="container">
+
+                <!-- INSCRIPCIONES -->
+
+                <div class="two-columns">
+
+                    <article class="card green-card category-card">
+
+                        <span class="card-number">
+
+                            01
+
+                        </span>
+
+                        <h3>Apertura de inscripciones</h3>
+
+                        <h2 id="opening-date">
+
+                            5 de diciembre de 2026
+
+                        </h2>
+
+                        <p>
+
+                            Inicio del periodo de registro
+                            para las tres categorías.
+
+                        </p>
+
+                        <a href="inscripcion.html"
+                           class="text-link">
+
+                            Consultar inscripción →
+
+                        </a>
+
+                    </article>
+
+                    <article class="card gold-card category-card">
+
+                        <span class="card-number">
+
+                            02
+
+                        </span>
+
+                        <h3>Cierre de inscripciones</h3>
+
+                        <h2 id="closing-date">
+
+                            14 de enero de 2027
+
+                        </h2>
+
+                        <p>
+
+                            Fecha límite para completar el
+                            formulario oficial de inscripción.
+
+                        </p>
+
+                        <a href="bases-2027.pdf"
+                           data-doc="bases"
+                           class="text-link"
+                           target="_blank"
+                           rel="noopener">
+
+                            Revisar bases oficiales ↗
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+                <!-- CRONOGRAMA GENERAL -->
+
+                <section class="panel">
+
+                    <h2 class="section-title">
+
+                        Fases de evaluación
+
+                    </h2>
+
+                    <p>
+
+                        Consulta las fechas y los horarios
+                        correspondientes a cada categoría.
+
+                    </p>
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Fase</th>
+
+                                    <th scope="col">Fecha</th>
+
+                                    <th scope="col">Básico</th>
+
+                                    <th scope="col">Intermedio</th>
+
+                                    <th scope="col">Avanzado</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="schedule"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="info-box">
+
+                        <strong>Horario oficial</strong>
+
+                        <p>
+
+                            Los horarios corresponden a la hora
+                            de Perú (UTC−5). Los participantes
+                            de otros países deberán considerar
+                            la diferencia horaria.
+
+                        </p>
+
+                        <p>
+
+                            La tercera fase está destinada
+                            exclusivamente a la categoría
+                            Avanzado.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- CALENDARIO PERSONALIZADO -->
+
+                <section class="panel" id="calendario">
+
+                    <h2 class="section-title">
+
+                        Mi calendario QCC
+
+                    </h2>
+
+                    <p>
+
+                        Selecciona tu categoría para consultar
+                        las evaluaciones correspondientes y
+                        agregarlas a Google Calendar.
+
+                    </p>
+
+                    <label>
+
+                        Categoría de participación
+
+                        <select id="nivelCal">
+
+                            <option value="basico">
+
+                                Básico
+
+                            </option>
+
+                            <option value="intermedio">
+
+                                Intermedio
+
+                            </option>
+
+                            <option value="avanzado">
+
+                                Avanzado
+
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                    <div id="agenda"></div>
+
+                    <br>
+
+                    <a href="categorias.html#orientador"
+                       class="text-link">
+
+                        ¿Todavía no sabes qué categoría elegir? →
+
+                    </a>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer id="footer"></footer>
+
+    <script src="edicion.js?v=7"></script>
+
+    <script src="interactividad.js?v=30"></script>
+
+</body>
+
+</html>
