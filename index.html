@@ -3038,71 +3038,15 @@ if (typeof EDICION !== "undefined") {
    CUENTA REGRESIVA — QCC 2027
 ===================================== */
 
-(function iniciarCuentaRegresiva() {
-
-    // 16 de enero de 2027, 8:00 a. m. en Perú (UTC-5).
-    // Se utiliza UTC para que funcione correctamente
-    // independientemente de la zona horaria del visitante.
-    const fechaInicio = Date.UTC(2027, 0, 16, 13, 0, 0);
-
-    const dias = document.getElementById("countdown-days");
-    const horas = document.getElementById("countdown-hours");
-    const minutos = document.getElementById("countdown-minutes");
-    const segundos = document.getElementById("countdown-seconds");
-
-    const contador = document.getElementById("countdown");
-    const mensajeFinal = document.getElementById("countdown-finished");
-
-    if (
-        !dias ||
-        !horas ||
-        !minutos ||
-        !segundos ||
-        !contador ||
-        !mensajeFinal
-    ) {
-        return;
-    }
-
-    function actualizarCuentaRegresiva() {
-
-        const ahora = Date.now();
-        const diferencia = fechaInicio - ahora;
-
-        if (diferencia <= 0) {
-
-            dias.textContent = "000";
-            horas.textContent = "00";
-            minutos.textContent = "00";
-            segundos.textContent = "00";
-
-            contador.hidden = true;
-            mensajeFinal.hidden = false;
-
-            clearInterval(intervalo);
-
-            return;
-        }
-
-        const totalSegundos = Math.floor(diferencia / 1000);
-
-        const cantidadDias = Math.floor(totalSegundos / 86400);
-        const cantidadHoras = Math.floor((totalSegundos % 86400) / 3600);
-        const cantidadMinutos = Math.floor((totalSegundos % 3600) / 60);
-        const cantidadSegundos = totalSegundos % 60;
-
-        dias.textContent = String(cantidadDias).padStart(3, "0");
-        horas.textContent = String(cantidadHoras).padStart(2, "0");
-        minutos.textContent = String(cantidadMinutos).padStart(2, "0");
-        segundos.textContent = String(cantidadSegundos).padStart(2, "0");
-    }
-
-    actualizarCuentaRegresiva();
-
-    const intervalo = setInterval(actualizarCuentaRegresiva, 1000);
-
-})();
 </script>
 
+<!-- =====================================
+     QUANTUM CORE CUP 2027
+     INTERACTIVIDAD Y NUEVAS FUNCIONES
+====================================== -->
+
+<script src="interactividad.js?v=20"></script>
+
 </body>
+
 </html>
