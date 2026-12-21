@@ -3420,3 +3420,130 @@ details p {
     }
 
 }
+/* =====================================
+   CENTRO DE RECURSOS — BIBLIOTECA QC
+===================================== */
+
+.resource-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    padding: 20px 24px;
+    background: #0B2C50;
+}
+
+/* CONSERVAR LAS PESTAÑAS ORIGINALES */
+
+.resource-navigation #resource-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    position: static;
+    width: auto;
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+}
+
+/* BOTÓN BIBLIOTECA QUANTUM CORE */
+
+.biblioteca-qc {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 16px 26px;
+
+    background: linear-gradient(
+        135deg,
+        #00B99A 0%,
+        #43E5D5 100%
+    );
+
+    color: #031B26;
+    border: 1px solid #43E5D5;
+    border-radius: 50px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    box-shadow: 0 4px 18px rgba(67, 229, 213, .18);
+
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+/* ICONO */
+
+.biblioteca-qc svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+/* EFECTO HOVER */
+
+.biblioteca-qc:hover {
+    background: linear-gradient(
+        135deg,
+        #16CDB0,
+        #65F5E5
+    );
+
+    color: #031B26;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 25px rgba(67, 229, 213, .35);
+}
+
+.biblioteca-qc:focus-visible {
+    outline: 3px solid #43E5D5;
+    outline-offset: 4px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 768px) {
+
+    .resource-navigation {
+        padding: 18px 15px;
+        gap: 14px;
+    }
+
+    .resource-navigation #resource-tabs {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .biblioteca-qc {
+        padding: 14px 24px;
+        font-size: 14px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .biblioteca-qc {
+        transition: none;
+    }
+
+    .biblioteca-qc:hover {
+        transform: none;
+    }
+
+}
